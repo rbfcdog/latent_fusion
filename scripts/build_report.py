@@ -78,6 +78,9 @@ def main():
         "us_ci": ci(POOL["us78"]["ci95"]), "us_p": num(BT["H1"]["p_permutation"], 2), "pool_ic": num(POOL["pooled_equal_weight"]["mean_ic"]),
         "pool_t": num(POOL["pooled_equal_weight"]["t_nw"], 2), "pool_p": num(POOL["pooled_equal_weight"]["p_sign_flip"], 2),
         "pool_ci": ci(POOL["pooled_equal_weight"]["ci95"]), "pool_corr": num(POOL["correlation_between_markets"], 2),
+        "pool_mom": num(POOL["momentum20"]["mean_ic"]), "pool_mom_t": num(POOL["momentum20"]["t_nw"], 2), "pool_plc": num(POOL["placebo"]["mean_ic"]),
+        "pool_diff": num(POOL["model_minus_momentum"]["mean_ic"]), "pool_diff_p": num(POOL["model_minus_momentum"]["p_sign_flip"], 2),
+        "pool_y24": num(POOL["by_year"]["2024"]["mean_ic"]), "pool_y25": num(POOL["by_year"]["2025"]["mean_ic"]), "pool_y26": num(POOL["by_year"]["2026"]["mean_ic"]),
         "us_t": num(POOL["us78"]["t_nw"], 2), "tab_all": all_table(), "bt_verdict": verdict, "bt_conclusion": conclusion,
     }
     short = Path("latex/relatorio_resumido.tex.tmpl").read_text()

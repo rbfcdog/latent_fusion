@@ -26,10 +26,17 @@ def summarize(series, label):
 
 def main():
     us, br = week(pd.read_csv(US)), week(pd.read_csv(BR))
-    merged = us[["week", "ic_gpt", "n_assets"]].merge(br[["week", "ic_gpt", "n_assets"]], on="week", suffixes=("_us", "_br"))
+    cols = ["week", "date", "ic_gpt", "ic_mom", "ic_placebo", "n_assets"]
+    merged = us[cols].merge(br[cols], on="week", suffixes=("_us", "_br"))
     pooled = (merged["ic_gpt_us"] + merged["ic_gpt_br"]) / 2
     weighted = (merged["ic_gpt_us"] * merged["n_assets_us"] + merged["ic_gpt_br"] * merged["n_assets_br"]) / (merged["n_assets_us"] + merged["n_assets_br"])
-    result = {"weeks_matched": len(merged), "us78": summarize(merged["ic_gpt_us"], "78 ativos americanos novos"),
+    mom = (merged["ic_mom_us"] + merged["ic_mom_br"]) / 2
+    plc = (merged["ic_placebo_us"] + merged["ic_placebo_br"]) / 2
+    years = pd.to_datetime(merged["date_us"]).dt.year
+    by_year = {str(y): {"mean_ic": float(pooled[years == y].mean()), "n": int((years == y).sum())} for y in sorted(years.unique())}
+    diff = summarize(pooled - mom, "modelo menos momentum20")
+    result = {"momentum20": summarize(mom, "momentum20 conjunto"), "placebo": summarize(plc, "placebo conjunto"),
+              "model_minus_momentum": diff, "by_year": by_year, "weeks_matched": len(merged), "us78": summarize(merged["ic_gpt_us"], "78 ativos americanos novos"),
               "b3": summarize(merged["ic_gpt_br"], "44 ações da B3"),
               "pooled_equal_weight": summarize(pooled, "média simples dos dois mercados"),
               "pooled_by_assets": summarize(weighted, "ponderada pelo número de ativos"),

@@ -33,7 +33,7 @@ Comparamos, em 16 ativos da NASDAQ/NYSE e 89 sessões (15/06 a 20/10/2026), um m
 \begin{itemize}\itemsep=1pt
 \item Nenhum braço (atenção, Llama, numérico, momentum, gpt-4o-mini) superou o comprar e manter com validade estatística; todos os intervalos incluem zero e nenhum se distingue de sortear quatro ativos.
 \item A atenção não é reproduzível: 13,81\% numa execução e $-1{,}46\%$ na seguinte, com os mesmos dados.
-\item O gpt-4o-mini (11,53\%) ficou 3 pontos acima, mas o sinal do desenvolvimento \textbf{não replicou} em 78 ativos novos (IC $-0{,}013$, $p=0,919$) nem em 44 ações da B3 (IC $-0{,}002$, $p=0,57$).
+\item O gpt-4o-mini (11,53\%) ficou 3 pontos acima, mas o sinal do desenvolvimento \textbf{não replicou} em 78 ativos novos (IC $-0{,}013$, $p=0,919$) nem em 44 ações da B3 (IC $-0{,}002$, $p=0,57$). Nos dois mercados juntos o IC foi de $-0{,}008$ (IC95\% [$-0{,}023$; 0,007], $p=0,81$).
 \item A confirmação é o estudo prospectivo congelado em 11/12/2026: 94 ativos, 104 decisões semanais, primeira em 18/12/2026.
 \end{itemize}}}
 \end{center}
@@ -210,11 +210,13 @@ Mercado & IC médio & IC95\% (Newey-West) & $t$ & $p$ \\
 78 ações dos EUA & $-0{,}013$ & [$-0{,}033$; 0,007] & $-1{,}28$ & 0,92 \\
 44 ações da B3 & $-0{,}002$ & [$-0{,}029$; 0,025] & $-0{,}15$ & 0,57 \\
 Os dois juntos (média simples) & $-0{,}008$ & [$-0{,}023$; 0,007] & $-1{,}00$ & 0,81 \\
+Momentum 20 sessões, juntos & 0,008 & --- & 0,58 & --- \\
+Placebo aleatório, juntos & $-0{,}008$ & --- & --- & --- \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Na B3 o IC foi de $-0{,}002$ ([$-0{,}029$; 0,025]), indistinguível de zero. O momentum de 20 sessões chegou a 0,026 ($t=1,53$) e o placebo aleatório a $-0{,}019$, o que dá uma ideia do tamanho do ruído: um $t$ de módulo próximo de 1,5 aparece em sinais sem informação. O Top-10 do modelo teve excesso líquido de $-0{,}26$\% por semana contra o equal-weight. Os ICs dos dois mercados quase não se correlacionam ($-0{,}07$), então os dois resultados são praticamente independentes. Juntos, o IC médio é $-0{,}008$ ([$-0{,}023$; 0,007]), e o limite superior fica abaixo dos 0,035 do desenvolvimento.
+Na B3 o IC foi de $-0{,}002$ ([$-0{,}029$; 0,025]), indistinguível de zero. O momentum de 20 sessões chegou a 0,026 ($t=1,53$) e o placebo aleatório a $-0{,}019$, o que dá uma ideia do tamanho do ruído: um $t$ de módulo próximo de 1,5 aparece em sinais sem informação. Na análise conjunta, o modelo ficou $-0{,}015$ abaixo do momentum ($p=0,84$, inversão de sinais), e o IC conjunto por ano foi de $-0{,}016$ em 2024, $-0{,}013$ em 2025 e 0,009 em 2026. O Top-10 do modelo na B3 teve excesso líquido de $-0{,}26$\% por semana contra o equal-weight. Os ICs dos dois mercados quase não se correlacionam ($-0{,}07$), então os dois resultados são praticamente independentes. Juntos, o IC médio é $-0{,}008$ ([$-0{,}023$; 0,007]), e o limite superior fica abaixo dos 0,035 do desenvolvimento.
 
 \begin{figure}[H]
 \centering
@@ -319,7 +321,7 @@ Duas consequências. Primeiro, o número de 13,81\% da atenção não deve mais 
     \item Nenhum braço demonstra vantagem sobre o comprar e manter com validade estatística. O Llama empatou (8,49\% contra 8,50\%); a atenção ficou abaixo; o gpt-4o-mini ficou 3 pontos acima, compatível com sorte ($p=0{,}19$ a $0{,}26$ contra sorteio).
     \item O retorno da atenção neste painel não é estável entre execuções (13,81\% contra $-1{,}46\%$).
     \item Um modelo com corte anterior a 2024 elimina as falhas de formato e evita o risco de memorização da janela, sem ganho de sinal significativo no teste.
-    \item Em 78 ativos que não participaram da escolha, o IC do gpt-4o-mini foi $-0{,}013$ ($p=0.92$): o sinal do desenvolvimento não replicou. Isso reduz a expectativa de que o estudo prospectivo rejeite $H_1$; ele continua válido e informativo, inclusive para um resultado nulo. O mesmo vale para a B3 (IC de $-0{,}002$, $p=0,57$), de modo que não há sinal do modelo em nenhum dos dois mercados.
+    \item Em 78 ativos que não participaram da escolha, o IC do gpt-4o-mini foi $-0{,}013$ ($p=0.92$): o sinal do desenvolvimento não replicou. Isso reduz a expectativa de que o estudo prospectivo rejeite $H_1$; ele continua válido e informativo, inclusive para um resultado nulo. O mesmo vale para a B3 (IC de $-0{,}002$, $p=0,57$), de modo que não há sinal do modelo em nenhum dos dois mercados, nem na análise conjunta (IC de $-0{,}008$, IC95\% [$-0{,}023$; 0,007], $p=0,81$).
     \item A confirmação depende do estudo prospectivo congelado, com 104 decisões semanais e poder de cerca de 84\% apenas se o IC verdadeiro for cerca de 0,035.
 \end{enumerate}
 
