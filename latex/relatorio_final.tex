@@ -51,7 +51,7 @@ A pergunta é se informação textual e modelos de linguagem agregam valor de se
 \toprule
 Braço & Retorno líquido & Sharpe & $p$ vs.\ comprar e manter & $p$ vs.\ sorteio \\
 \midrule
-Comprar e manter & 8,50\% & 1,64 & --- & --- \\
+Comprar e manter & 8,50\% & 1,64 & n.a. & n.a. \\
 gpt-4o-mini (news) & 11,53\% & 1,44 & 0,71 & 0,19 \\
 Llama 3.3 (comitê) & 8,49\% & 1,16 & 0,97 & 0,32 \\
 Momentum Top 4 & 3,40\% & 0,51 & 0,67 & 0,60 \\
@@ -176,7 +176,7 @@ Placebo aleatório & 0,004 & 0,37 & --- \\
 
 A diferença do IC contra o momentum tem $p=$ 0,56 (inversão de sinais). O excesso Top-10 sobre o equal-weight, com custo de 10 bps, foi de $-0{,}10$\% bruto e $-0{,}25$\% líquido por semana para o gpt-4o-mini, contra 0,08\% líquido do momentum.
 
-\textbf{Leitura.} O IC médio de $-0{,}013$ (IC95\% Newey-West $[-0.033;\,0.007]$) é indistinguível de zero e do placebo aleatório (0,004). O limite superior (0.007) fica muito abaixo do IC de 0,035 observado no desenvolvimento nos 16 ativos: o sinal de $t\approx1{,}3$ visto lá \textbf{não replicou} em ativos novos e é compatível com ruído e seleção. O momentum de 20 sessões também ficou em zero, e o Top-10 do modelo, líquido de custo, ficou abaixo do equal-weight.
+\textbf{Leitura.} O IC médio de $-0{,}013$ (IC95\% de Newey-West $[-0.033;\,0.007]$) não se distingue de zero nem do placebo aleatório (0,004). O limite superior, 0.007, está bem abaixo dos 0,035 vistos no desenvolvimento nos 16 ativos. O $t$ de cerca de 1,3 que apareceu lá não replicou em ativos novos, e ruído e seleção explicam isso sem esforço. O momentum de 20 sessões também ficou em zero, e o Top-10 do modelo, líquido de custo, ficou abaixo do equal-weight.
 
 \begin{figure}[H]
 \centering

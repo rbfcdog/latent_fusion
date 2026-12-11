@@ -30,7 +30,7 @@ def all_table():
     lines = []
     for label, ret, sharpe, p_bh, p_perm in [rows[0]] + order:
         lines.append(f"{label} & {num(ret * 100, 2).replace('$', '$')}\\% & {num(sharpe, 2)} & "
-                     f"{'---' if p_bh is None else num(p_bh, 2)} & {'---' if p_perm is None else num(p_perm, 2)} \\\\")
+                     f"{'n.a.' if p_bh is None else num(p_bh, 2)} & {'n.a.' if p_perm is None else num(p_perm, 2)} \\\\")
     return "\n".join(lines)
 
 
@@ -46,13 +46,9 @@ def main():
         verdict = (f"O IC médio de {num(h1['mean_ic'])} é sugestivo, mas não passa o nível pré-registrado de 0,0125.")
         conclusion = "Nos 78 ativos novos o IC foi positivo, mas abaixo do nível pré-registrado."
     else:
-        verdict = (f"O IC médio de {num(h1['mean_ic'])} (IC95\\% Newey-West $[{lo:.3f};\\,{hi:.3f}]$) é indistinguível de zero e do placebo aleatório "
-                   f"({num(BT['random_placebo']['mean_ic'])}). O limite superior ({hi:.3f}) fica muito abaixo do IC de 0,035 observado no desenvolvimento nos 16 ativos: "
-                   "o sinal de $t\\approx1{,}3$ visto lá \\textbf{não replicou} em ativos novos e é compatível com ruído e seleção. "
-                   "O momentum de 20 sessões também ficou em zero, e o Top-10 do modelo, líquido de custo, ficou abaixo do equal-weight.").replace(".", "{,}") if False else (
-                   f"O IC médio de {num(h1['mean_ic'])} (IC95\\% Newey-West $[{lo:.3f};\\,{hi:.3f}]$) é indistinguível de zero e do placebo aleatório "
-                   f"({num(BT['random_placebo']['mean_ic'])}). O limite superior ({hi:.3f}) fica muito abaixo do IC de 0,035 observado no desenvolvimento nos 16 ativos: "
-                   "o sinal de $t\\approx1{,}3$ visto lá \\textbf{não replicou} em ativos novos e é compatível com ruído e seleção. "
+        verdict = (f"O IC médio de {num(h1['mean_ic'])} (IC95\\% de Newey-West $[{lo:.3f};\\,{hi:.3f}]$) não se distingue de zero nem do placebo aleatório "
+                   f"({num(BT['random_placebo']['mean_ic'])}). O limite superior, {hi:.3f}, está bem abaixo dos 0,035 vistos no desenvolvimento nos 16 ativos. "
+                   "O $t$ de cerca de 1,3 que apareceu lá não replicou em ativos novos, e ruído e seleção explicam isso sem esforço. "
                    "O momentum de 20 sessões também ficou em zero, e o Top-10 do modelo, líquido de custo, ficou abaixo do equal-weight.")
         conclusion = ("Em 78 ativos que não participaram da escolha, o IC do gpt-4o-mini foi "
                       f"{num(h1['mean_ic'])} ($p={h1['p_permutation']:.2f}$): o sinal do desenvolvimento não replicou. "

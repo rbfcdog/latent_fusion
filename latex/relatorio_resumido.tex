@@ -17,7 +17,7 @@
 \emergencystretch=3em
 
 \title{Atenção, Llama e gpt-4o-mini contra comprar e manter\\\large Versão resumida (a completa está em \texttt{completo.tex})}
-\author{Rodrigo Banin Ferraz de Camargo \\ \textit{Instituto de Computação -- UNICAMP} \\ \textit{Orientador: Prof.\ Dr.\ Allan Mariano de Souza}}
+\author{Rodrigo Banin Ferraz de Camargo \\ \textit{Instituto de Computação, UNICAMP} \\ \textit{Orientador: Prof.\ Dr.\ Allan Mariano de Souza}}
 \date{11 de dezembro de 2026}
 
 \begin{document}
@@ -25,22 +25,13 @@
 
 \begin{center}
 \fbox{\parbox{0.95\textwidth}{\small
-\textbf{Em uma frase.} Nenhum modelo (atenção, Llama, gpt-4o-mini) superou o comprar e manter com validade estatística, e o único sinal positivo (gpt-4o-mini) \textbf{não replicou} em 78 ativos novos. A confirmação passa a ser um estudo prospectivo já congelado.
-\begin{itemize}\itemsep=1pt
-\item Llama empatou com o mercado: 8,49\% contra 8,50\%.
-\item Atenção não é reproduzível: 13,81\% numa execução e $-1{,}46\%$ na seguinte, com os mesmos dados.
-\item gpt-4o-mini: 11,53\% (3 pontos acima), mas $p=0{,}71$ contra o mercado e IC de $-0{,}013$ ($p=0,919$) em ativos novos.
-\end{itemize}}}
+\textbf{Resumo.} Nenhum dos modelos superou o comprar e manter com validade estatística. O Llama terminou praticamente empatado com o mercado (8,49\% contra 8,50\%). A atenção deu 13,81\% numa execução e $-1{,}46\%$ na seguinte, com os mesmos dados, e por isso não há um número estável para ela. O gpt-4o-mini fechou em 11,53\%, três pontos acima do mercado, mas a diferença tem $p=0{,}71$ e o IC dele em 78 ativos novos foi de $-0{,}013$ ($p=0,919$). A confirmação fica a cargo de um estudo prospectivo já congelado.}}
 \end{center}
 
 \section{O que foi feito}
-Comparação pareada em 16 ativos (ADBE, AAPL, AMZN, BABA, COST, CVX, GILD, GOOGL, JPM, META, MSFT, NKE, NVDA, PYPL, QCOM, TSLA) da NASDAQ/NYSE, com 19 decisões semanais (12/06 a 16/10/2026) e 89 sessões valorizadas (15/06 a 20/10/2026). Todos os braços recebem a mesma informação (41 retornos conhecidos e até 8 manchetes por ativo) e escolhem um Top 4 de pesos iguais, executado no fechamento seguinte, com custo de 10 bps e rebalanceamento só na troca de cesta.
-\begin{itemize}
-    \item \textbf{Atenção e numérico:} rankings Borda de três sementes (42, 43, 44); treino até 02/02/2026 e validação até 11/06/2026.
-    \item \textbf{Llama 3.3 70B:} comitê de três analistas (tendência, reversão, risco) agregado por Borda, via OpenRouter, 57 chamadas, custo de US\$ 0,07.
-    \item \textbf{Momentum e comprar e manter:} controles obrigatórios. O comprar e manter é plotado junto de todas as curvas.
-    \item \textbf{gpt-4o-mini (braço extra):} corte de treino anterior à janela (cerca de out/2023, segundo o fabricante), o que evita memorização do período. Variante \texttt{news}: só manchetes, nota de $-2$ a $2$ por ativo.
-\end{itemize}
+Comparamos os modelos em 16 ativos da NASDAQ e da NYSE (ADBE, AAPL, AMZN, BABA, COST, CVX, GILD, GOOGL, JPM, META, MSFT, NKE, NVDA, PYPL, QCOM e TSLA), com 19 decisões semanais entre 12/06 e 16/10/2026 e 89 sessões valorizadas, de 15/06 a 20/10/2026. Todos os braços recebem a mesma informação: 41 retornos conhecidos e até 8 manchetes por ativo. Cada um escolhe quatro ativos de pesos iguais, executados no fechamento seguinte, com custo de 10 bps e rebalanceamento só quando a cesta muda.
+
+Atenção e numérico usam rankings Borda de três sementes (42, 43 e 44), com treino até 02/02/2026 e validação até 11/06/2026. O Llama 3.3 70B é um comitê de três analistas (tendência, reversão e risco) agregado por Borda, consultado pelo OpenRouter em 57 requisições que custaram US\$ 0,07. Momentum e comprar e manter servem de controle, e o comprar e manter aparece em todas as curvas. O gpt-4o-mini entrou depois, como braço extra. O corte de treino dele é anterior à janela (cerca de outubro de 2023, segundo o fabricante), o que reduz o risco de ele ter visto os preços e as notícias do período. Ele recebe só as manchetes e dá uma nota de $-2$ a $2$ por ativo.
 
 \section{Resultados na janela de teste}
 \begin{table}[H]
@@ -50,7 +41,7 @@ Comparação pareada em 16 ativos (ADBE, AAPL, AMZN, BABA, COST, CVX, GILD, GOOG
 \toprule
 Braço & Retorno líquido & Sharpe & $p$ vs.\ comprar e manter & $p$ vs.\ sorteio \\
 \midrule
-Comprar e manter & 8,50\% & 1,64 & --- & --- \\
+Comprar e manter & 8,50\% & 1,64 & n.a. & n.a. \\
 gpt-4o-mini (news) & 11,53\% & 1,44 & 0,71 & 0,19 \\
 Llama 3.3 (comitê) & 8,49\% & 1,16 & 0,97 & 0,32 \\
 Momentum Top 4 & 3,40\% & 0,51 & 0,67 & 0,60 \\
@@ -68,7 +59,7 @@ Atenção (Borda) & $-1{,}46$\% & $-0{,}13$ & 0,22 & 0,70 \\
 \toprule
 Braço & Máx.\ DD & Beta & Alfa a.a. & IC95\% da diferença anual vs.\ BH \\
 \midrule
-Comprar e manter & $-6{,}49\%$ & 1,00 & 0,0\% & --- \\
+Comprar e manter & $-6{,}49\%$ & 1,00 & 0,0\% & n.a. \\
 Llama 3.3 & $-8{,}79\%$ & 1,08 & $-0{,}6\%$ & [$-57{,}1\%$; $+59{,}7\%$] \\
 Momentum Top 4 & $-8{,}25\%$ & 1,11 & $-14{,}3\%$ & [$-66{,}6\%$; $+43{,}1\%$] \\
 Numérico & $-6{,}99\%$ & 0,75 & $-10{,}7\%$ & [$-65{,}8\%$; $+32{,}3\%$] \\
@@ -81,18 +72,14 @@ gpt-4o-mini & $-8{,}3\%$ & 1,18 & $+5{,}1\%$ & [$-39{,}6\%$; $+58{,}4\%$] \\
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.78\textwidth]{images/equity_v3_gpt.png}
+\includegraphics[width=0.68\textwidth]{images/equity_v3_gpt.png}
 \caption{Curvas de equity líquidas de custos, com o comprar e manter tracejado.}
 \end{figure}
 
-\begin{itemize}
-    \item O Llama acompanhou o mercado (beta 1,08, alfa perto de zero), com mais volatilidade e maior drawdown; por isso o Sharpe fica abaixo do comprar e manter (1,16 contra 1,64).
-    \item O gpt-4o-mini terminou 3 pontos acima, mas com beta 1,18 e volatilidade de 23,4\% contra 14,8\% do mercado: parte do ganho é exposição maior. O Sharpe do comprar e manter (1,64) é maior que o dele (1,44).
-    \item A atenção, com giro de 26,6 contra 18,2 do Llama, perdeu para o numérico: o texto não agregou valor neste painel.
-\end{itemize}
+O Llama acompanhou o mercado, com beta de 1,08 e alfa próximo de zero. Teve mais volatilidade e um drawdown maior, e por isso o Sharpe (1,16) ficou abaixo do comprar e manter (1,64). O gpt-4o-mini ganhou três pontos sobre o mercado, mas com beta de 1,18 e volatilidade de 23,4\% contra 14,8\%. Boa parte desse retorno extra vem da maior exposição ao mercado, e o Sharpe dele (1,44) também ficou abaixo. A atenção girou mais a carteira (giro de 26,6 contra 18,2 do Llama) e perdeu para o numérico, o que sugere que o texto não acrescentou nada neste painel. Nenhum braço se distingue de sortear quatro ativos, e o menor $p$ é 0,19.
 
 \subsection*{A atenção não se reproduz}
-Em 27/10 (\texttt{historical\_v1}) a atenção deu 13,81\% com os mesmos dados, universo, sementes e janela; em 11/12 (\texttt{paired\_v3}) deu $-1{,}46\%$. A diferença de cerca de 15 pontos vem só do retreino em outro ambiente (Python 3.13, transformers 4.46.3, sentence-transformers 3.3.1, outra GPU). O número de 13,81\% não deve ser citado como resultado estável.
+A execução de 27/10 (\texttt{historical\_v1}) deu 13,81\% para a atenção, com os mesmos dados, universo, sementes e janela. A de 11/12 (\texttt{paired\_v3}) deu $-1{,}46\%$. A única diferença é o ambiente do retreino (Python 3.13, transformers 4.46.3, sentence-transformers 3.3.1 e outra GPU), e ela basta para mudar o resultado em cerca de 15 pontos. O número de 13,81\% não deve ser citado como resultado.
 
 \section{O gpt-4o-mini no desenvolvimento}
 \begin{table}[H]
@@ -108,19 +95,16 @@ quant & Llama 3.3 & $-0{,}028$ & $-0{,}94$ & $-0{,}12$ ($t=-0{,}65$) & \\
 quant & gpt-4o-mini & $-0{,}004$ & $-0{,}15$ & $+0{,}12$ ($t=+0{,}64$) & \\
 \bottomrule
 \end{tabular}
-\caption{93 decisões até 11/06/2026. O gpt-4o-mini elimina as falhas de formato do Llama; o sinal de $t\approx1{,}3$ na variante \texttt{news} foi o motivo de levá-lo ao teste.}
+\caption{93 decisões até 11/06/2026. O gpt-4o-mini não teve falhas de formato, e o Llama falhou em 23 chamadas. O $t$ de 1,34 da variante \texttt{news} foi o que levou o gpt-4o-mini ao teste.}
 \end{table}
 
 \section{Validade estatística}
-\begin{itemize}
-    \item \textbf{Permutação.} Sorteando 4 de 16 ativos por decisão (20.000 vezes), nenhum braço se distingue de sorteio: gpt-4o-mini $p=0{,}19$ (excesso de $+0{,}44\%$ por semana), Llama $0{,}32$, momentum $0{,}60$, numérico $0{,}58$, atenção $0{,}70$. O menor efeito detectável com $p<0{,}05$ é $0{,}81\%$ por semana; o melhor braço fez $0{,}44\%$.
-    \item \textbf{Cestas aleatórias (retorno final).} Média de $-2{,}5\%$ contra o mercado (desvio 8,4\%); o gpt-4o-mini fica no percentil 74 ($p=0{,}26$) e o Llama no 64 ($p=0{,}36$).
-    \item \textbf{Poder.} O erro padrão anual da diferença contra o mercado é 25\%. Com o efeito observado, seriam necessárias cerca de 2.500 sessões (cerca de 10 anos) para $t=2$.
-    \item \textbf{Seleção.} O gpt-4o-mini foi escolhido por ter ido melhor no desenvolvimento ($t=1{,}41$); sem correção, o $p$ do teste é otimista, e desenvolvimento e teste não são independentes.
-\end{itemize}
+Com 89 sessões e 19 decisões, o teste tem pouco poder. Sorteamos 4 dos 16 ativos em cada decisão (20.000 vezes) e comparamos o excesso semanal médio: o gpt-4o-mini teve $+0{,}44\%$ ($p=0{,}19$), o Llama $+0{,}24\%$ (0,32), o momentum $-0{,}12\%$ (0,60), o numérico $-0{,}09\%$ (0,58) e a atenção $-0{,}25\%$ (0,70). O menor efeito detectável com $p<0{,}05$ é de 0,81\% por semana, acima do melhor resultado. Em retorno final, cestas aleatórias com o mesmo custo rendem em média 2,5\% abaixo do mercado (desvio de 8,4\%). O gpt-4o-mini ficou no percentil 74 ($p=0{,}26$) e o Llama no 64 ($p=0{,}36$).
+
+O erro padrão anual da diferença contra o mercado é de 25\%. Com o efeito observado, seriam necessárias cerca de 2.500 sessões, ou uns 10 anos, para chegar a $t=2$. Há ainda um problema de seleção: o gpt-4o-mini foi escolhido porque foi melhor no desenvolvimento ($t=1{,}41$). O $p$ do teste é, portanto, otimista, e desenvolvimento e teste não são independentes.
 
 \section{Replicação em 78 ativos novos}
-Para estimar o efeito sem usar ativos que influenciaram a escolha, o mesmo modelo, prompt e regras foram aplicados aos 78 ativos do universo v2 fora dos 16 originais, em 140 decisões semanais (02/02/2024 a 02/10/2026), com o desenho registrado antes da primeira chamada. Notícias retrospectivas (Google News em janelas de 30 dias), usadas só com \texttt{published\_at} até o fechamento da decisão. Em média, 74,4 ativos por decisão tinham alguma manchete e o modelo deu nota diferente de zero a 17,2; 0 falhas de formato.
+Para estimar o efeito sem usar ativos que influenciaram a escolha, aplicamos o mesmo modelo, prompt e regras aos 78 ativos do universo v2 que não estão entre os 16 originais, em 140 decisões semanais (02/02/2024 a 02/10/2026). O desenho foi registrado antes da primeira chamada. As notícias foram coletadas depois do período, em janelas de 30 dias no Google News, e só entram se o \texttt{published\_at} for anterior ao fechamento da decisão. Em média, 74,4 ativos por decisão tinham alguma manchete e o modelo deu nota diferente de zero a 17,2. Não houve falhas de formato.
 
 \begin{table}[H]
 \centering
@@ -130,23 +114,23 @@ Para estimar o efeito sem usar ativos que influenciaram a escolha, o mesmo model
 Sinal & IC médio & $t$ (Newey-West, lag 2) & $p$ (permutação) \\
 \midrule
 gpt-4o-mini (news) & $-0{,}013$ & $-1{,}28$ & 0,919 \\
-Momentum 20 sessões & $-0{,}010$ & $-0{,}57$ & --- \\
-Placebo aleatório & 0,004 & 0,37 & --- \\
+Momentum 20 sessões & $-0{,}010$ & $-0{,}57$ & n.a. \\
+Placebo aleatório & 0,004 & 0,37 & n.a. \\
 \bottomrule
 \end{tabular}
 \caption{IC de Spearman por decisão nos 78 ativos novos.}
 \end{table}
 
-\textbf{Leitura.} O IC médio de $-0{,}013$ (IC95\% Newey-West $[-0.033;\,0.007]$) é indistinguível de zero e do placebo aleatório (0,004). O limite superior (0.007) fica muito abaixo do IC de 0,035 observado no desenvolvimento nos 16 ativos: o sinal de $t\approx1{,}3$ visto lá \textbf{não replicou} em ativos novos e é compatível com ruído e seleção. O momentum de 20 sessões também ficou em zero, e o Top-10 do modelo, líquido de custo, ficou abaixo do equal-weight. O Top-10 do modelo teve excesso de $-0{,}10$\% bruto e $-0{,}25$\% líquido de 10 bps por semana, contra 0,08\% líquido do momentum. Limites: mesmo período de mercado dos 16 ativos e notícias retrospectivas; o resultado estima o efeito e não confirma nada.
+O IC médio de $-0{,}013$ (IC95\% de Newey-West $[-0.033;\,0.007]$) não se distingue de zero nem do placebo aleatório (0,004). O limite superior, 0.007, está bem abaixo dos 0,035 vistos no desenvolvimento nos 16 ativos. O $t$ de cerca de 1,3 que apareceu lá não replicou em ativos novos, e ruído e seleção explicam isso sem esforço. O momentum de 20 sessões também ficou em zero, e o Top-10 do modelo, líquido de custo, ficou abaixo do equal-weight. O Top-10 do modelo teve excesso de $-0{,}10$\% bruto e $-0{,}25$\% líquido de 10 bps por semana, contra 0,08\% líquido do momentum. O período de mercado é o mesmo dos 16 ativos e as notícias são retrospectivas, então o resultado estima o efeito sem confirmá-lo.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.66\textwidth]{images/replicacao_ic.png}
+\includegraphics[width=0.56\textwidth]{images/replicacao_ic.png}
 \caption{IC médio com IC95\% no desenvolvimento (16 ativos) e nos 78 ativos novos.}
 \end{figure}
 
 \section{Estudo prospectivo (congelado em 11/12/2026)}
-Congelado em 11/12/2026 02:26 UTC, antes da primeira janela. Protocolo com SHA-256 iniciado em \texttt{c881e52c}. Universo de 94 ações, 104 decisões semanais (18/12/2026 a 08/12/2028), braço primário gpt-4o-mini \texttt{news}; secundários Llama 3.3 (mesmo prompt), momentum de 20 sessões e placebo.
+O protocolo foi congelado em 11/12/2026, às 02:26 UTC, antes da primeira janela de decisão (o SHA-256 começa em \texttt{c881e52c}). Ele cobre 94 ações e 104 decisões semanais, de 18/12/2026 a 08/12/2028. O braço primário é o gpt-4o-mini na variante \texttt{news}; o Llama 3.3 com o mesmo prompt, o momentum de 20 sessões e um placebo aleatório servem de comparação.
 
 \begin{table}[H]
 \centering
@@ -162,17 +146,14 @@ Correção de seleção & Nível $0{,}05/4=0{,}0125$; H2 (contra momentum) e H3 
 Sem misturar desenvolvimento e teste & Datas só posteriores ao congelamento; decisões fora da janela são recusadas, sem \emph{backfill}; perdidas contam IC $=0$. \\
 \bottomrule
 \end{tabular}
-\caption{Como cada exigência de validade foi atendida. Há livro-razão com hash encadeado e 15 testes automatizados.}
+\caption{Como cada exigência de validade foi atendida. O registro das decisões usa hash encadeado e há 15 testes automatizados.}
 \end{table}
 
-Poder do teste primário (nível 0,0125, 104 decisões): 84\% se o IC verdadeiro for 0,035 (valor do desenvolvimento, inflado), 27\% se for 0,0175 e 99\% se for 0,05; o menor IC detectável com 80\% de poder é 0,033. Como o IC não replicou nos 78 ativos novos, um resultado nulo é plausível e informativo.
+Com 104 decisões e nível 0,0125, o teste tem 84\% de poder se o IC verdadeiro for 0,035 (o valor do desenvolvimento, que está inflado), 27\% se for 0,0175 e 99\% se for 0,05. O menor IC detectável com 80\% de poder é 0,033. Como o IC não replicou nos 78 ativos novos, um resultado nulo é bem possível, e ele também responde à pergunta.
 
 \section{Limitações e próximos passos}
-\begin{itemize}
-    \item Notícias do RSS têm \texttt{first\_seen\_at} posterior à avaliação; notícias retrospectivas, sem garantia \emph{point-in-time}.
-    \item Prompts do Llama reescritos depois de ver resultados anteriores (congelados antes da execução v3); sem correção para a seleção entre execuções, modelos e variantes.
-    \item Corte de treino do gpt-4o-mini vem do fabricante; janela de teste curta (89 sessões, 19 decisões).
-    \item \textbf{Próximos passos:} primeira decisão prospectiva em 18/12/2026 (16:30 em Nova York até 09:00 do pregão seguinte), uma por semana; recarregar o saldo da API (cerca de US\$ 0,41 em 11/12); repetir o treino da atenção para medir a dispersão; testar a carteira por tilt em torno do equal-weight em protocolo novo.
-\end{itemize}
+Algumas limitações pesam na leitura. As notícias vêm de uma RSS consultada depois dos fatos, sem garantia de que estariam disponíveis na data da decisão. Os prompts do Llama foram reescritos depois de ver resultados anteriores e só foram congelados antes da execução v3, e não há correção para a escolha entre execuções, modelos e variantes. O corte de treino do gpt-4o-mini vem do fabricante, e a janela de teste é curta.
+
+A primeira decisão prospectiva é em 18/12/2026, entre 16:30 em Nova York e 09:00 do pregão seguinte, e depois segue uma por semana. Antes disso, o saldo da API (cerca de US\$ 0,41 em 11/12) precisa ser recarregado. Também vale repetir o treino da atenção para medir a dispersão e testar, em protocolo novo, uma carteira por tilt em torno do equal-weight.
 
 \end{document}
