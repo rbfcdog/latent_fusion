@@ -24,16 +24,16 @@
 \maketitle
 
 \begin{abstract}
-Comparamos, em 16 ativos da NASDAQ/NYSE e 89 sessões (15/06 a 20/10/2026), um modelo residual de atenção (fusão texto$\times$série temporal), o comitê Llama 3.3 70B, um baseline numérico, momentum e comprar e manter, num protocolo pareado com a mesma informação, o mesmo calendário e custo de 10 bps. O Llama terminou em 8,49\% contra 8,50\% do comprar e manter; a atenção terminou em $-1{,}46\%$ e \textbf{não reproduziu} os 13,81\% de uma execução anterior com os mesmos dados. Um braço adicional com o gpt-4o-mini (corte de treino anterior à janela) terminou em 11,53\%, mas a diferença para o comprar e manter tem $p=0{,}71$ e nenhum braço se distingue de sortear quatro ativos (menor $p=0{,}19$). Mostramos que a janela de teste não tem poder para a pergunta feita, estimamos o IC do mesmo modelo em 78 ações americanas que não participaram da escolha do modelo (IC de $-0{,}013$, $p=0.92$, sem replicação) e em 44 ações da B3, com notícias em português (IC de $-0{,}002$, $p=0{,}57$) e descrevemos o estudo prospectivo pré-registrado e congelado em 11/12/2026, com 94 ativos e 104 decisões semanais, desenhado para uma confirmação estatisticamente válida.
+Comparamos, em 16 ativos da NASDAQ/NYSE e 89 sessões (15/06 a 20/10/2026), um modelo residual de atenção (fusão texto$\times$série temporal), o comitê Llama 3.3 70B, um baseline numérico, momentum e comprar e manter, num protocolo pareado com a mesma informação, o mesmo calendário e custo de 10 bps. O Llama terminou em 8,49\% contra 8,50\% do comprar e manter; a atenção terminou em $-1{,}46\%$ e \textbf{não reproduziu} os 13,81\% de uma execução anterior com os mesmos dados. Um braço adicional com o gpt-4o-mini (corte de treino anterior à janela) terminou em 11,53\%, três pontos acima, com volatilidade 60\% maior (Sharpe 1,44 contra 1,64); a diferença tem $p=0{,}71$ e o intervalo é largo demais para excluir uma vantagem real ou uma perda e nenhum braço se distingue de sortear quatro ativos (menor $p=0{,}19$). Mostramos que a janela de teste não tem poder para a pergunta feita, estimamos o IC do mesmo modelo em 78 ações americanas que não participaram da escolha do modelo (IC de $-0{,}013$, $p=0.92$, sem replicação) e em 44 ações da B3, com notícias em português (IC de $-0{,}002$, $p=0{,}57$) e descrevemos o estudo prospectivo pré-registrado e congelado em 11/12/2026, com 94 ativos e 104 decisões semanais, desenhado para uma confirmação estatisticamente válida.
 \end{abstract}
 
 \begin{center}
 \fbox{\parbox{0.94\textwidth}{\small
 \textbf{Resumo executivo}
 \begin{itemize}\itemsep=1pt
-\item Nenhum braço (atenção, Llama, numérico, momentum, gpt-4o-mini) superou o comprar e manter com validade estatística; todos os intervalos incluem zero e nenhum se distingue de sortear quatro ativos.
+\item Os agentes mostram potencial de superar o comprar e manter, mas isso ainda não está demonstrado: nenhum braço (atenção, Llama, numérico, momentum, gpt-4o-mini) o superou com validade estatística; todos os intervalos incluem zero e nenhum se distingue de sortear quatro ativos.
 \item A atenção não é reproduzível: 13,81\% numa execução e $-1{,}46\%$ na seguinte, com os mesmos dados.
-\item O gpt-4o-mini (11,53\%) ficou 3 pontos acima, mas o sinal do desenvolvimento \textbf{não replicou} em 78 ativos novos (IC $-0{,}013$, $p=0{,}919$) nem em 44 ações da B3 (IC $-0{,}002$, $p=0{,}57$). Nos dois mercados juntos o IC foi de $-0{,}008$ (IC95\% [$-0{,}023$; 0,007], $p=0{,}81$).
+\item O gpt-4o-mini (11,53\%) ficou 3 pontos acima em retorno, com Sharpe menor (1,44 contra 1,64) por ter volatilidade maior, mas o sinal do desenvolvimento \textbf{não replicou} em 78 ativos novos (IC $-0{,}013$, $p=0{,}919$) nem em 44 ações da B3 (IC $-0{,}002$, $p=0{,}57$). Nos dois mercados juntos o IC foi de $-0{,}008$ (IC95\% [$-0{,}023$; 0,007], $p=0{,}81$).
 \item A confirmação é o estudo prospectivo congelado em 11/12/2026: 94 ativos, 104 decisões semanais, primeira em 18/12/2026.
 \end{itemize}}}
 \end{center}
@@ -46,7 +46,7 @@ A pergunta é se informação textual e modelos de linguagem agregam valor de se
 
 \begin{table}[H]
 \centering
-\caption{Todos os braços na janela de teste (89 sessões, 10 bps). $p$ contra o comprar e manter: diferença diária líquida, HAC5, bilateral. $p$ contra sorteio: excesso Top-4 semanal por permutação, unilateral (18 decisões).}
+\caption{Todos os braços na janela de teste (89 sessões, 10 bps). O retorno maior do gpt-4o-mini vem com volatilidade maior (23,5\% contra 14,8\% do comprar e manter), por isso o Sharpe dele é menor. $p$ contra o comprar e manter: diferença diária líquida, HAC5, bilateral. $p$ contra sorteio: excesso Top-4 semanal por permutação, unilateral (18 decisões).}
 \begin{tabular}{lrrrr}
 \toprule
 Braço & Retorno líquido & Sharpe & $p$ vs.\ comprar e manter & $p$ vs.\ sorteio \\
