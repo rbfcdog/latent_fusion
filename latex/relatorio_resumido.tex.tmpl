@@ -29,11 +29,11 @@
 \end{center}
 
 \section{O que foi feito}
-Comparamos os modelos em 16 ativos da NASDAQ e da NYSE (ADBE, AAPL, AMZN, BABA, COST, CVX, GILD, GOOGL, JPM, META, MSFT, NKE, NVDA, PYPL, QCOM e TSLA), com 19 decisões semanais entre 12/06 e 16/10/2026 e 89 sessões valorizadas, de 15/06 a 20/10/2026. Todos os braços recebem a mesma informação: 41 retornos conhecidos e até 8 manchetes por ativo. Cada um escolhe quatro ativos de pesos iguais, executados no fechamento seguinte, com custo de 10 bps e rebalanceamento só quando a cesta muda.
+O estudo cobre dois mercados, NASDAQ/NYSE e B3. A comparação pareada de todos os braços foi feita em 16 ativos americanos (ADBE, AAPL, AMZN, BABA, COST, CVX, GILD, GOOGL, JPM, META, MSFT, NKE, NVDA, PYPL, QCOM e TSLA); a replicação do gpt-4o-mini usou 78 ações americanas novas e 44 ações da B3. No painel de 16 ativos há 19 decisões semanais entre 12/06 e 16/10/2026 e 89 sessões valorizadas, de 15/06 a 20/10/2026. Todos os braços recebem a mesma informação: 41 retornos conhecidos e até 8 manchetes por ativo. Cada um escolhe quatro ativos de pesos iguais, executados no fechamento seguinte, com custo de 10 bps e rebalanceamento só quando a cesta muda.
 
-Atenção e numérico usam rankings Borda de três sementes (42, 43 e 44), com treino até 02/02/2026 e validação até 11/06/2026. O Llama 3.3 70B é um comitê de três analistas (tendência, reversão e risco) agregado por Borda, consultado pelo OpenRouter em 57 requisições que custaram US\$ 0,07. Momentum e comprar e manter servem de controle, e o comprar e manter aparece em todas as curvas. O gpt-4o-mini entrou depois, como braço extra. O corte de treino dele é anterior à janela (cerca de outubro de 2023, segundo o fabricante), o que reduz o risco de ele ter visto os preços e as notícias do período. Ele recebe só as manchetes e dá uma nota de $-2$ a $2$ por ativo.
+Atenção e numérico usam rankings Borda de três sementes (42, 43 e 44), com treino até 02/02/2026 e validação até 11/06/2026. O Llama 3.3 70B é um comitê de três analistas (tendência, reversão e risco) agregado por Borda, consultado pelo OpenRouter em 57 requisições que custaram US\$ 0,07. Momentum e comprar e manter servem de controle. O gpt-4o-mini entrou depois, como braço extra. O corte de treino dele é anterior à janela (cerca de outubro de 2023, segundo o fabricante), o que reduz o risco de ele ter visto os preços e as notícias do período. Ele recebe só as manchetes e dá nota de $-2$ a $2$ por ativo.
 
-Para testar se o sinal existe fora desse painel, aplicamos o mesmo modelo a 78 ações americanas que não participaram da escolha e a 44 ações da B3, com manchetes em português, retornos em reais e uma seção transversal separada para cada mercado.
+Para testar se o sinal existe fora desse painel, aplicamos o mesmo modelo, com o mesmo prompt, a 78 ações americanas que não participaram da escolha e a 44 ações da B3, com manchetes em português, retornos em reais e uma seção transversal separada para cada mercado. Os resultados aparecem por mercado e juntos. Llama, atenção e numérico foram testados só nos 16 ativos americanos.
 
 \section{Resultados na janela de teste}
 \begin{table}[H]
@@ -102,11 +102,11 @@ Placebo aleatório, juntos & @@pool_plc@@ & --- & --- & --- \\
 \caption{IC de Spearman médio por decisão do gpt-4o-mini (variante \texttt{news}). $p$ unilateral por permutação dentro da data nos dois mercados; na linha conjunta, por inversão de sinais.}
 \end{table}
 
-@@bt_verdict@@ No conjunto, o modelo ficou @@pool_diff@@ abaixo do momentum ($p=@@pool_diff_p@@$), e o IC conjunto por ano foi de @@pool_y24@@ em 2024, @@pool_y25@@ em 2025 e @@pool_y26@@ em 2026. Na B3 o IC foi de @@b3_ic@@, e o momentum de 20 sessões chegou a @@b3_mom_ic@@ ($t=@@b3_mom_t@@$), mais que o modelo. Os ICs dos dois mercados quase não se correlacionam (@@pool_corr@@), então os dois resultados são praticamente independentes.
+@@bt_verdict@@ No conjunto, o modelo ficou @@pool_diff@@ abaixo do momentum ($p=@@pool_diff_p@@$), e o IC conjunto por ano foi de @@pool_y24@@ em 2024, @@pool_y25@@ em 2025 e @@pool_y26@@ em 2026. Na B3 o IC foi de @@b3_ic@@, e o momentum de 20 sessões chegou a @@b3_mom_ic@@ ($t=@@b3_mom_t@@$), mais que o modelo. Os ICs dos dois mercados quase não se correlacionam (@@pool_corr@@).
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.66\textwidth]{images/replicacao_ic.png}
+\includegraphics[width=0.52\textwidth]{images/replicacao_ic.png}
 \caption{IC médio com IC95\% no desenvolvimento (16 ativos), nos 78 ativos americanos novos, na B3 e nos dois mercados juntos.}
 \end{figure}
 
@@ -135,6 +135,6 @@ Com 104 decisões e nível 0,0125, o teste tem 84\% de poder se o IC verdadeiro 
 \section{Limitações e próximos passos}
 Algumas limitações pesam na leitura. As notícias vêm de uma RSS consultada depois dos fatos, sem garantia de que estariam disponíveis na data da decisão. Os prompts do Llama foram reescritos depois de ver resultados anteriores e só foram congelados antes da execução v3, e não há correção para a escolha entre execuções, modelos e variantes. O corte de treino do gpt-4o-mini vem do fabricante, e a janela de teste é curta.
 
-A primeira decisão prospectiva é em 18/12/2026, entre 16:30 em Nova York e 09:00 do pregão seguinte, e depois segue uma por semana. Antes disso, o saldo da API (cerca de US\$ 0,41 em 11/12) precisa ser recarregado. Também vale repetir o treino da atenção para medir a dispersão e testar, em protocolo novo, uma carteira por tilt em torno do equal-weight.
+A primeira decisão prospectiva é em 18/12/2026, depois segue uma por semana.
 
 \end{document}
