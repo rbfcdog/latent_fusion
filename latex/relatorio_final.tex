@@ -24,7 +24,7 @@
 \maketitle
 
 \begin{abstract}
-O estudo cobre dois mercados, NASDAQ/NYSE e B3. Comparamos, em 16 ativos da NASDAQ/NYSE e 89 sessões (15/06 a 20/10/2026), um modelo residual de atenção (fusão texto$\times$série temporal), o comitê Llama 3.3 70B, um baseline numérico, momentum e comprar e manter, num protocolo pareado com a mesma informação, o mesmo calendário e custo de 10 bps. O Llama terminou em 8,49\% contra 8,50\% do comprar e manter; a atenção terminou em $-1{,}46\%$ e \textbf{não reproduziu} os 13,81\% de uma execução anterior com os mesmos dados. Um braço adicional com o gpt-4o-mini (corte de treino anterior à janela) terminou em 11,53\%, três pontos acima, com volatilidade 60\% maior (Sharpe 1,44 contra 1,64); a diferença tem $p=0{,}71$ e o intervalo é largo demais para excluir uma vantagem real ou uma perda e nenhum braço se distingue de sortear quatro ativos (menor $p=0{,}19$). Mostramos que a janela de teste não tem poder para a pergunta feita, estimamos o IC do mesmo modelo em 78 ações americanas que não participaram da escolha do modelo (IC de $-0{,}013$, $p=0.92$, sem replicação) e em 44 ações da B3, com notícias em português (IC de $-0{,}002$, $p=0{,}57$) e descrevemos o estudo prospectivo pré-registrado e congelado em 11/12/2026, com 94 ativos e 104 decisões semanais, desenhado para uma confirmação estatisticamente válida.
+O estudo cobre dois mercados, NASDAQ/NYSE e B3. Comparamos, em 16 ativos da NASDAQ/NYSE e 89 sessões (15/06 a 20/10/2026), um modelo residual de atenção (fusão texto$\times$série temporal), o comitê Llama 3.3 70B, um baseline numérico, momentum e comprar e manter, num protocolo pareado com a mesma informação, o mesmo calendário e custo de 10 bps. O Llama terminou em 8,49\% contra 8,50\% do comprar e manter; a atenção terminou em $-1{,}46\%$ e \textbf{não reproduziu} os 13,81\% de uma execução anterior com os mesmos dados. Um braço adicional com o gpt-4o-mini (corte de treino anterior à janela) terminou em 11,53\%, três pontos acima, com volatilidade 60\% maior (Sharpe 1,44 contra 1,64); a diferença tem $p=0{,}71$ e o intervalo é largo demais para excluir uma vantagem real ou uma perda e nenhum braço se distingue de sortear quatro ativos (menor $p=0{,}19$). Mostramos que a janela de teste não tem poder para a pergunta feita, estimamos o IC do mesmo modelo em 78 ações americanas que não participaram da escolha do modelo (IC de $-0{,}013$, $p=0.92$, sem replicação) e em 44 ações da B3, com notícias em português (IC de $-0{,}002$, $p=0{,}57$) repetimos o protocolo pareado em 16 ações da B3, onde atenção (25,39\%), numérico (21,92\%) e momentum (37,31\%) também não se distinguiram do comprar e manter (24,10\%) com validade estatística, e o Llama não pôde ser concluído por recusas do provedor (HTTP 429), e e descrevemos o estudo prospectivo pré-registrado e congelado em 11/12/2026, com 94 ativos e 104 decisões semanais, desenhado para uma confirmação estatisticamente válida.
 \end{abstract}
 
 \begin{center}
@@ -223,6 +223,30 @@ Na B3 o IC foi de $-0{,}002$ ([$-0{,}029$; 0,025]), indistinguível de zero. O m
 \includegraphics[width=0.9\textwidth]{images/replicacao_ic.png}
 \caption{IC médio com IC95\% no desenvolvimento (16 ativos), nos 78 ativos americanos novos, na B3 e nos dois mercados juntos.}
 \end{figure}
+
+\subsection*{Comparação pareada dos braços em 16 ações da B3}
+Para testar todos os braços também na B3, repetimos o protocolo pareado dos 16 ativos americanos em 16 ações da B3, escolhidas por regra objetiva e registrada antes da execução (as 16 de maior volume financeiro médio diário em 2025 entre as 44): VALE3, PETR4, ITUB4, BBAS3, AXIA3, BBDC4, B3SA3, ABEV3, WEGE3, PRIO3, SBSP3, BPAC11, RENT3, SUZB3, ITSA4 e EQTL3. O registro está em \texttt{docs/pre\_registro\_pareado\_b3.md}. Foram as mesmas 19 decisões semanais (12/06 a 16/10/2026), treino até 02/02/2026, validação até 11/06/2026, sementes 42, 43 e 44, Top-4, 10 bps e retornos em reais. O treino e as previsões rodaram numa GPU T4 do Google Colab, com o mesmo conjunto de dependências do painel americano (Python 3.13, transformers 4.46.3).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Braço (16 ações da B3) & Retorno líquido & Sharpe & $p$ vs.\ comprar e manter & $p$ vs.\ sorteio \\
+\midrule
+Comprar e manter & 24,10\% & 2,62 & n.a. & n.a. \\
+Momentum Top 4 & 37,31\% & 2,54 & 0,33 & 0,03 \\
+Atenção (Borda) & 25,39\% & 3,08 & 0,89 & 0,26 \\
+Numérico (Borda) & 21,92\% & 2,22 & 0,79 & 0,42 \\
+Llama 3.3 (comitê) & não rodou & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\caption{$p$ vs.\ comprar e manter: diferença diária líquida, HAC5, bilateral (90 sessões). $p$ vs.\ sorteio: retorno final contra 2.000 cestas Top-4 aleatórias com o mesmo custo (média de 20,4\%).}
+\end{table}
+
+Nenhum braço treinado superou o mercado: a atenção ficou com 25,39\% contra 24,10\% do comprar e manter ($p=0{,}89$) e o numérico com 21,92\% ($p=0{,}79$); atenção contra numérico tem $p=0{,}76$. O momentum teve o maior retorno (37,31\%), mas contra comprar e manter o $p$ é 0,33, e o $p=0{,}03$ contra o sorteio não passa por correção para vários braços ($0{,}05/3$). A atenção deu $-1{,}46\%$ nos 16 ativos americanos e $+25{,}39\%$ na B3, o que é compatível com ruído, dado que ela já variou 15 pontos entre duas execuções idênticas nos americanos.
+
+\textbf{O Llama não rodou na B3.} A API do provedor (DeepInfra) respondeu HTTP 429 (\texttt{engine\_overloaded}) em três tentativas: a primeira concluiu 10 das 19 datas e falhou na 11.ª, a segunda foi um erro de procedimento nosso (reaproveitou as 10 datas e falhou de novo) e a terceira falhou na primeira data. Como o protocolo proíbe repetir datas falhas e não aceita resultados parciais como teste completo, nenhum resultado do Llama é reportado, e nenhuma data foi escolhida por resultado. As tentativas estão declaradas em \texttt{outputs/paired\_b3\_colab\_20261211/DECLARACAO\_TENTATIVA2.md}. Até que o Llama seja concluído, a afirmação de que todos os braços foram testados nos dois mercados vale para atenção, numérico, momentum, comprar e manter e gpt-4o-mini, mas não para o Llama.
 
 Os limites são os mesmos de antes: o período de mercado coincide com o dos 16 ativos, as notícias são retrospectivas e o modelo pode conhecer menos manchetes em português. Um estudo prospectivo irmão para a B3 (\texttt{src/fusion/prospective\_study\_b3.py}, com 15 testes) está implementado, mas ainda não foi congelado. Como o desvio do IC por decisão é maior com 44 ativos (cerca de 0,17), o menor IC detectável com 80\% de poder em 104 decisões é 0,051 só na B3, contra 0,033 nos 94 ativos americanos.
 

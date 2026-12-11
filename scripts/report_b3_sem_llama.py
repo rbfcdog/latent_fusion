@@ -51,7 +51,7 @@ def run(out, dest, permutations=2000, seed=20261211):
         d = (rets[a] - rets[b]).to_numpy()
         paired[f"{a}_menos_{b}"] = {"hac5": paired_inference(d), "hac20": paired_inference(d, lag=20)}
     rng = np.random.default_rng(seed)
-    final = {arm: float(c.iloc[-1] / c.iloc[0] - 1) for arm, c in curves.items()}
+    final = {arm: float(metrics[arm]["total_return"]) for arm in curves}
     null = []
     for _ in range(permutations):
         targets = {d: list(rng.permutation(universe)) for d in dates}
@@ -60,7 +60,8 @@ def run(out, dest, permutations=2000, seed=20261211):
     null = np.asarray(null)
     placebo = {"n": permutations, "media": float(null.mean()), "dp": float(null.std()),
                "p_atencao_ge": float((1 + (null >= final["attention"]).sum()) / (1 + permutations)),
-               "p_numerico_ge": float((1 + (null >= final["numeric"]).sum()) / (1 + permutations))}
+               "p_numerico_ge": float((1 + (null >= final["numeric"]).sum()) / (1 + permutations)),
+               "p_momentum_ge": float((1 + (null >= final["momentum"]).sum()) / (1 + permutations))}
     dest.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(curves).to_csv(dest / "equity.csv")
     pd.DataFrame(metrics).T.to_csv(dest / "metrics.csv")

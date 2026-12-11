@@ -25,7 +25,7 @@
 
 \begin{center}
 \fbox{\parbox{0.95\textwidth}{\small
-\textbf{Resumo.} Os agentes mostram potencial de superar o comprar e manter, mas os dados ainda não o demonstram: nenhum braço o superou com validade estatística. O Llama terminou praticamente empatado com o mercado (8,49\% contra 8,50\%). A atenção deu 13,81\% numa execução e $-1{,}46\%$ na seguinte, com os mesmos dados, e por isso não há um número estável para ela. O gpt-4o-mini fechou em 11,53\%, três pontos acima do mercado, com volatilidade 60\% maior (Sharpe 1,44 contra 1,64), e a diferença tem $p=0{,}71$ e o IC dele foi de $-0{,}013$ em 78 ações americanas novas ($p=0{,}919$) e de $-0{,}002$ em 44 ações da B3 ($p=0{,}57$). Nos dois mercados juntos (média semanal dos ICs, EUA e B3), o IC foi de $-0{,}008$ (IC95\% [$-0{,}023$; 0,007], $p=0{,}81$). A confirmação fica a cargo de um estudo prospectivo já congelado.}}
+\textbf{Resumo.} Os agentes mostram potencial de superar o comprar e manter, mas os dados ainda não o demonstram: nenhum braço o superou com validade estatística. O Llama terminou praticamente empatado com o mercado (8,49\% contra 8,50\%). A atenção deu 13,81\% numa execução e $-1{,}46\%$ na seguinte, com os mesmos dados, e por isso não há um número estável para ela. O gpt-4o-mini fechou em 11,53\%, três pontos acima do mercado, com volatilidade 60\% maior (Sharpe 1,44 contra 1,64), e a diferença tem $p=0{,}71$ e o IC dele foi de $-0{,}013$ em 78 ações americanas novas ($p=0{,}919$) e de $-0{,}002$ em 44 ações da B3 ($p=0{,}57$). Nos dois mercados juntos (média semanal dos ICs, EUA e B3), o IC foi de $-0{,}008$ (IC95\% [$-0{,}023$; 0,007], $p=0{,}81$). Na B3, atenção (25,39\%) e numérico (21,92\%) também não se distinguiram do mercado (24,10\%; $p=0{,}89$ e $0{,}79$). A confirmação fica a cargo de um estudo prospectivo já congelado.}}
 \end{center}
 
 \section{O que foi feito}
@@ -33,7 +33,7 @@ O estudo cobre dois mercados, NASDAQ/NYSE e B3. A comparação pareada de todos 
 
 Atenção e numérico usam rankings Borda de três sementes (42, 43 e 44), com treino até 02/02/2026 e validação até 11/06/2026. O Llama 3.3 70B é um comitê de três analistas (tendência, reversão e risco) agregado por Borda, consultado pelo OpenRouter em 57 requisições que custaram US\$ 0,07. Momentum e comprar e manter servem de controle. O gpt-4o-mini entrou depois, como braço extra. O corte de treino dele é anterior à janela (cerca de outubro de 2023, segundo o fabricante), o que reduz o risco de ele ter visto os preços e as notícias do período. Ele recebe só as manchetes e dá nota de $-2$ a $2$ por ativo.
 
-Para testar se o sinal existe fora desse painel, aplicamos o mesmo modelo, com o mesmo prompt, a 78 ações americanas que não participaram da escolha e a 44 ações da B3, com manchetes em português, retornos em reais e uma seção transversal separada para cada mercado. Os resultados aparecem por mercado e juntos. Llama, atenção e numérico foram testados só nos 16 ativos americanos.
+Para testar se o sinal existe fora desse painel, aplicamos o mesmo modelo, com o mesmo prompt, a 78 ações americanas que não participaram da escolha e a 44 ações da B3, com manchetes em português, retornos em reais e uma seção transversal separada para cada mercado. Os resultados aparecem por mercado e juntos. Atenção, numérico, momentum e comprar e manter foram testados também em 16 ações da B3, as mais líquidas de 2025 (VALE3, PETR4, ITUB4, BBAS3, AXIA3, BBDC4, B3SA3, ABEV3, WEGE3, PRIO3, SBSP3, BPAC11, RENT3, SUZB3, ITSA4 e EQTL3), com o mesmo protocolo e as mesmas datas. O Llama não rodou na B3: o provedor (DeepInfra) recusou as chamadas com HTTP 429 em três tentativas declaradas.
 
 \section{Resultados na janela de teste}
 \begin{table}[H]
@@ -56,31 +56,35 @@ Atenção (Borda) & $-1{,}46$\% & $-0{,}13$ & 0,22 & 0,70 \\
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.68\textwidth]{images/equity_v3_gpt.png}
+\includegraphics[width=0.5\textwidth]{images/equity_v3_gpt.png}
 \caption{Curvas de equity líquidas de custos, com o comprar e manter tracejado.}
 \end{figure}
 
 Em todos os braços o intervalo de 95\% da diferença anual contra o mercado inclui zero (a tabela completa de risco está no \texttt{completo.tex}). O Llama acompanhou o mercado, com beta de 1,08 e alfa próximo de zero. Teve mais volatilidade e um drawdown maior, e por isso o Sharpe (1,16) ficou abaixo do comprar e manter (1,64). O gpt-4o-mini ganhou três pontos sobre o mercado, mas com beta de 1,18 e volatilidade de 23,4\% contra 14,8\%. Boa parte desse retorno extra vem da maior exposição ao mercado, e o Sharpe dele (1,44) também ficou abaixo. A atenção girou mais a carteira (giro de 26,6 contra 18,2 do Llama) e perdeu para o numérico, o que sugere que o texto não acrescentou nada neste painel. Nenhum braço se distingue de sortear quatro ativos, e o menor $p$ é 0,19.
 
-\subsection*{A atenção não se reproduz}
-A execução de 27/10 (\texttt{historical\_v1}) deu 13,81\% para a atenção, com os mesmos dados, universo, sementes e janela. A de 11/12 (\texttt{paired\_v3}) deu $-1{,}46\%$. A única diferença é o ambiente do retreino (Python 3.13, transformers 4.46.3, sentence-transformers 3.3.1 e outra GPU), e ela basta para mudar o resultado em cerca de 15 pontos. O número de 13,81\% não deve ser citado como resultado.
-
-\section{O gpt-4o-mini no desenvolvimento}
 \begin{table}[H]
 \centering
 \small
-\begin{tabular}{llrrrr}
+\begin{tabular}{lrrrr}
 \toprule
-Variante & Modelo & IC médio & $t$ do IC & Top-4 (\% em 5 pregões) & Falhas de formato \\
+Braço (16 ações da B3) & Retorno líquido & Sharpe & $p$ vs.\ comprar e manter & $p$ vs.\ sorteio \\
 \midrule
-news & Llama 3.3 & $-0{,}015$ & $-0{,}52$ & $-0{,}27$ ($t=-1{,}48$) & 23 (total) \\
-news & gpt-4o-mini & $+0{,}035$ & $+1{,}34$ & $+0{,}25$ ($t=+1{,}41$) & 0 \\
-quant & Llama 3.3 & $-0{,}028$ & $-0{,}94$ & $-0{,}12$ ($t=-0{,}65$) & \\
-quant & gpt-4o-mini & $-0{,}004$ & $-0{,}15$ & $+0{,}12$ ($t=+0{,}64$) & \\
+Comprar e manter & 24,10\% & 2,62 & n.a. & n.a. \\
+Momentum Top 4 & 37,31\% & 2,54 & 0,33 & 0,03 \\
+Atenção (Borda) & 25,39\% & 3,08 & 0,89 & 0,26 \\
+Numérico (Borda) & 21,92\% & 2,22 & 0,79 & 0,42 \\
+Llama 3.3 (comitê) & não rodou & --- & --- & --- \\
 \bottomrule
 \end{tabular}
-\caption{93 decisões até 11/06/2026. O gpt-4o-mini não teve falhas de formato, e o Llama falhou em 23 chamadas. O $t$ de 1,34 da variante \texttt{news} foi o que levou o gpt-4o-mini ao teste.}
+\caption{Mesmas regras e colunas da tabela anterior, em reais, 19 decisões e 90 sessões. Sorteio: 2.000 cestas Top-4 aleatórias, com média de 20,4\% de retorno.}
 \end{table}
+Na B3 nenhum braço treinado superou o mercado: atenção contra numérico tem $p=0{,}76$. O momentum teve o maior retorno (37,31\%), mas contra comprar e manter o $p$ é 0,33, e o $p$ de 0,03 contra o sorteio não resiste à correção para vários braços (limiar $0{,}05/3$). O modelo de atenção dá resultados muito diferentes entre painéis (aqui $+25{,}39\%$, nos 16 americanos $-1{,}46\%$), o que é compatível com ruído.
+
+\subsection*{A atenção não se reproduz}
+A execução de 27/10 deu 13,81\% para a atenção e a de 11/12 deu $-1{,}46\%$, com os mesmos dados, universo, sementes e janela. Só o ambiente do retreino mudou (Python 3.13, transformers 4.46.3, outra GPU), e basta para mover o resultado em cerca de 15 pontos. O número de 13,81\% não deve ser citado.
+
+\section{O gpt-4o-mini no desenvolvimento}
+Em 93 decisões até 11/06/2026, a variante com notícias do gpt-4o-mini teve IC de $+0{,}035$ ($t=+1{,}34$, sem falhas de formato) e o Llama $-0{,}015$ ($t=-0{,}52$, com 23 falhas). Esse $t$ levou o gpt-4o-mini ao teste.
 
 \section{Validade estatística}
 Com 89 sessões e 19 decisões, o teste tem pouco poder. Sorteamos 4 dos 16 ativos em cada decisão (20.000 vezes) e comparamos o excesso semanal médio: o gpt-4o-mini teve $+0{,}44\%$ ($p=0{,}19$), o Llama $+0{,}24\%$ (0,32), o momentum $-0{,}12\%$ (0,60), o numérico $-0{,}09\%$ (0,58) e a atenção $-0{,}25\%$ (0,70). O menor efeito detectável com $p<0{,}05$ é de 0,81\% por semana, acima do melhor resultado. Em retorno final, cestas aleatórias com o mesmo custo rendem em média 2,5\% abaixo do mercado (desvio de 8,4\%). O gpt-4o-mini ficou no percentil 74 ($p=0{,}26$) e o Llama no 64 ($p=0{,}36$).

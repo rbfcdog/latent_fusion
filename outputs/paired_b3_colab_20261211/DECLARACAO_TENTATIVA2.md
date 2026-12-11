@@ -1,0 +1,9 @@
+# Declaração de tentativas do Llama na B3
+
+Todas as falhas abaixo são de transporte (HTTP 429, `engine_overloaded`, DeepInfra, limite do provedor), sem resposta do modelo.
+O armazenamento de auditoria bloqueia repetição de data falha e foi preservado sem alteração em cada tentativa.
+Nenhum resultado de tentativa incompleta foi analisado; nenhuma data foi escolhida por resultado.
+
+- Tentativa 1 (`experiment/`): 10 datas concluídas (12/06 a 14/08); falha em 21/08.
+- Tentativa 2 (`experiment_tentativa2/`): erro de procedimento meu. A cópia reaproveitou as 10 conclusões da tentativa 1 e falhou de novo em 21/08, na primeira chamada. Não vale.
+- Tentativa 3 (`experiment_tentativa3/`): treino, previsões, protocolo e prompts inalterados (hashes iguais), banco Llama novo, sem conclusões reaproveitadas, todas as 19 datas refeitas. Vale somente se completa.

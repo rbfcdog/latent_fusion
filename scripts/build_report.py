@@ -40,6 +40,21 @@ def all_table():
     return "\n".join(lines)
 
 
+def b3_table():
+    import pandas as pd
+    base = Path("outputs/paired_b3_colab_20261211/report_sem_llama")
+    m = pd.read_csv(base / "metrics.csv", index_col=0)
+    r = json.loads((base / "report.json").read_text())
+    pl = r["placebo_top4_aleatorio"]
+    pperm = {"attention": pl["p_atencao_ge"], "numeric": pl["p_numerico_ge"], "momentum": pl["p_momentum_ge"]}
+    lines = [f"Comprar e manter & {num(m.loc['buy_hold', 'total_return'] * 100, 2)}\\% & {num(m.loc['buy_hold', 'sharpe'], 2)} & n.a. & n.a. \\\\"]
+    for key, label in (("momentum", "Momentum Top 4"), ("attention", "Atenção (Borda)"), ("numeric", "Numérico (Borda)")):
+        p_bh = r["paired"][f"{key}_menos_buy_hold"]["hac5"]["hac_p_two_sided"]
+        lines.append(f"{label} & {num(m.loc[key, 'total_return'] * 100, 2)}\\% & {num(m.loc[key, 'sharpe'], 2)} & {num(p_bh, 2)} & {num(pperm[key], 2)} \\\\")
+    lines.append("Llama 3.3 (comitê) & não rodou & --- & --- & --- \\\\")
+    return "\n".join(lines), r
+
+
 def main():
     h1 = BT["H1"]
     lo, hi = h1["mean_ic"] - 1.96 * h1["nw"]["se"], h1["mean_ic"] + 1.96 * h1["nw"]["se"]
@@ -81,7 +96,8 @@ def main():
         "pool_mom": num(POOL["momentum20"]["mean_ic"]), "pool_mom_t": num(POOL["momentum20"]["t_nw"], 2), "pool_plc": num(POOL["placebo"]["mean_ic"]),
         "pool_diff": num(abs(POOL["model_minus_momentum"]["mean_ic"])), "pool_diff_p": num(POOL["model_minus_momentum"]["p_sign_flip"], 2),
         "pool_y24": num(POOL["by_year"]["2024"]["mean_ic"]), "pool_y25": num(POOL["by_year"]["2025"]["mean_ic"]), "pool_y26": num(POOL["by_year"]["2026"]["mean_ic"]),
-        "us_t": num(POOL["us78"]["t_nw"], 2), "tab_all": all_table(), "bt_verdict": verdict, "bt_conclusion": conclusion,
+        "us_t": num(POOL["us78"]["t_nw"], 2), "tab_all": all_table(), "tab_b3": b3_table()[0],
+        "b3p_att_num": num(b3_table()[1]["paired"]["attention_menos_numeric"]["hac5"]["hac_p_two_sided"], 2), "b3p_plc": num(b3_table()[1]["placebo_top4_aleatorio"]["media"] * 100, 1), "bt_verdict": verdict, "bt_conclusion": conclusion,
     }
     short = Path("latex/relatorio_resumido.tex.tmpl").read_text()
     for key, value in values.items():
