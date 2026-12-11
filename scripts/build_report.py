@@ -71,6 +71,11 @@ def main():
         "bt_headline": f"IC de {num(h1['mean_ic'])}, $p={h1['p_permutation']:.2f}$, sem replicação" if h1["p_permutation"] > 0.05 else f"IC de {num(h1['mean_ic'])}, $p={h1['p_permutation']:.3f}$",
         "tab_all": all_table(), "bt_verdict": verdict, "bt_conclusion": conclusion,
     }
+    short = Path("latex/relatorio_resumido.tex.tmpl").read_text()
+    for key, value in values.items():
+        short = short.replace(f"@@{key}@@", value)
+    assert "@@" not in short
+    Path("latex/relatorio_resumido.tex").write_text(short)
     text = Path("latex/relatorio_final.tex.tmpl").read_text()
     for key, value in values.items():
         text = text.replace(f"@@{key}@@", value)

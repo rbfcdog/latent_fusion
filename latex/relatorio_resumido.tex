@@ -1,0 +1,74 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{array}
+\usepackage{enumitem}
+\setlist{itemsep=2pt, topsep=3pt}
+\hypersetup{colorlinks=true, linkcolor=blue, urlcolor=cyan}
+
+\title{Atenção, Llama e gpt-4o-mini contra comprar e manter\\\large Resumo para leitura rápida}
+\author{Rodrigo Banin Ferraz de Camargo \\ \textit{Instituto de Computação -- UNICAMP}}
+\date{11 de dezembro de 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Em uma frase}
+Nenhum dos modelos (atenção, Llama, gpt-4o-mini) superou o comprar e manter com validade estatística, e o único sinal positivo (gpt-4o-mini) \textbf{não replicou} em 78 ativos novos. A confirmação passa a ser um estudo prospectivo já congelado.
+
+\section*{O que foi feito}
+Comparação pareada em 16 ativos (NASDAQ/NYSE), 19 decisões semanais e 89 sessões (15/06 a 20/10/2026): mesma informação (41 retornos e até 8 manchetes por ativo), Top 4 de pesos iguais, custo de 10 bps. O gpt-4o-mini foi adicionado como braço extra por ter corte de treino anterior à janela (cerca de out/2023, segundo o fabricante), o que evita memorização do período.
+
+\section*{Resultado}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Braço & Retorno líquido & Sharpe & $p$ vs.\ comprar e manter & $p$ vs.\ sorteio \\
+\midrule
+Comprar e manter & 8,50\% & 1,64 & --- & --- \\
+gpt-4o-mini (news) & 11,53\% & 1,44 & 0,71 & 0,19 \\
+Llama 3.3 (comitê) & 8,49\% & 1,16 & 0,97 & 0,32 \\
+Momentum Top 4 & 3,40\% & 0,51 & 0,67 & 0,60 \\
+Numérico (Borda) & 2,10\% & 0,42 & 0,50 & 0,58 \\
+Atenção (Borda) & $-1{,}46$\% & $-0{,}13$ & 0,22 & 0,70 \\
+\bottomrule
+\end{tabular}
+\caption{Janela de teste. $p$ vs.\ sorteio: excesso Top-4 semanal contra escolher 4 ativos ao acaso (permutação).}
+\end{table}
+
+\begin{itemize}
+    \item O Llama empatou com o mercado (8,49\% contra 8,50\%). O gpt-4o-mini ficou 3 pontos acima, mas com $p=0{,}71$ e Sharpe menor que o do comprar e manter.
+    \item A atenção \textbf{não é reproduzível}: 13,81\% numa execução (27/10) e $-1{,}46\%$ na seguinte, com os mesmos dados. A diferença vem só do retreino em outro ambiente.
+    \item Nenhum braço se distingue de sortear 4 ativos (menor $p=0{,}19$).
+\end{itemize}
+
+\section*{Por que não dá para concluir mais}
+\begin{itemize}
+    \item \textbf{Poder:} com 89 sessões, o erro padrão anual da diferença é de 25\%. Para $t=2$ com o efeito observado seriam necessários cerca de 10 anos.
+    \item \textbf{Seleção:} o gpt-4o-mini foi escolhido por ter ido melhor no desenvolvimento ($t=1{,}3$); sem correção, o $p$ do teste é otimista.
+    \item \textbf{Replicação:} em 78 ativos que não participaram da escolha, o IC do mesmo modelo foi $-0{,}013$ ($p=0,919$), contra $+0{,}035$ no desenvolvimento.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{images/replicacao_ic.png}
+\caption{IC médio com IC95\% no desenvolvimento (16 ativos) e nos 78 ativos novos.}
+\end{figure}
+
+\section*{Próximo passo: estudo prospectivo (congelado em 11/12/2026)}
+94 ativos, 104 decisões semanais a partir de 18/12/2026, uma única análise ao final, teste por permutação do IC por decisão com nível $0{,}0125$ (corrigido pela seleção entre 4 comparações) e controles de momentum e placebo. Como o IC não replicou, um resultado nulo é o desfecho mais provável e também é informativo.
+
+\medskip
+\noindent\textit{Versão completa com metodologia, validade estatística, backtest dos 78 ativos e procedência: arquivo \texttt{completo.tex} no projeto.}
+
+\end{document}
