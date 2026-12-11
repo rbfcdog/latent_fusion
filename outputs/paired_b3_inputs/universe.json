@@ -1,0 +1,21 @@
+{
+ "rule": "16 maiores por volume financeiro medio diario em 2025 (COTAHIST, mercado a vista) entre as 44 do universo B3",
+ "tickers": [
+  "VALE3",
+  "PETR4",
+  "ITUB4",
+  "BBAS3",
+  "AXIA3",
+  "BBDC4",
+  "B3SA3",
+  "ABEV3",
+  "WEGE3",
+  "PRIO3",
+  "SBSP3",
+  "BPAC11",
+  "RENT3",
+  "SUZB3",
+  "ITSA4",
+  "EQTL3"
+ ]
+}
