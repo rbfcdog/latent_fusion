@@ -12,6 +12,28 @@ def num(x, nd=3, plus=False):
     return f"${'+' if plus else ''}{text}$" if plus else text.replace("{,}", ",")
 
 
+def all_table():
+    import pandas as pd
+    from scipy import stats
+    m = pd.read_csv("outputs/paired_attention_llama_v3_20261211/metrics.csv", index_col=0)
+    gpt = json.loads(Path("outputs/gpt4omini_news_test_20261211/result.json").read_text())
+    perm = json.loads(Path("outputs/gpt4omini_news_test_20261211/validade_estatistica.json").read_text())
+    rows = [("Comprar e manter", m.loc["buy_hold", "total_return"], m.loc["buy_hold", "sharpe"], None, None)]
+    names = {"llama": ("Llama 3.3 (comitê)", "llama"), "attention": ("Atenção (Borda)", "attention"),
+             "numeric": ("Numérico (Borda)", "numeric"), "momentum": ("Momentum Top 4", "momentum")}
+    for key, (label, pk) in names.items():
+        z = m.loc[key, "paired_mean_daily"] / m.loc[key, "paired_se_hac"]
+        rows.append((label, m.loc[key, "total_return"], m.loc[key, "sharpe"], 2 * stats.norm.sf(abs(z)), perm[pk]["p_unilateral_permutacao"]))
+    rows.append(("gpt-4o-mini (news)", gpt["metrics"]["total_return"], gpt["metrics"]["sharpe"],
+                 gpt["vs_buy_hold"]["hac5"]["hac_p_two_sided"], perm["gpt4omini_news"]["p_unilateral_permutacao"]))
+    order = sorted(rows[1:], key=lambda r: -r[1])
+    lines = []
+    for label, ret, sharpe, p_bh, p_perm in [rows[0]] + order:
+        lines.append(f"{label} & {num(ret * 100, 2).replace('$', '$')}\\% & {num(sharpe, 2)} & "
+                     f"{'---' if p_bh is None else num(p_bh, 2)} & {'---' if p_perm is None else num(p_perm, 2)} \\\\")
+    return "\n".join(lines)
+
+
 def main():
     h1 = BT["H1"]
     lo, hi = h1["mean_ic"] - 1.96 * h1["nw"]["se"], h1["mean_ic"] + 1.96 * h1["nw"]["se"]
@@ -47,7 +69,7 @@ def main():
         "bt_topk_gross": num(topk["gpt4omini_news"]["gross_mean_pct_5d"], 2), "bt_topk_net": num(topk["gpt4omini_news"]["net_mean_pct_5d"], 2),
         "bt_mom_topk_net": num(topk["momentum20"]["net_mean_pct_5d"], 2),
         "bt_headline": f"IC de {num(h1['mean_ic'])}, $p={h1['p_permutation']:.2f}$, sem replicação" if h1["p_permutation"] > 0.05 else f"IC de {num(h1['mean_ic'])}, $p={h1['p_permutation']:.3f}$",
-        "bt_verdict": verdict, "bt_conclusion": conclusion,
+        "tab_all": all_table(), "bt_verdict": verdict, "bt_conclusion": conclusion,
     }
     text = Path("latex/relatorio_final.tex.tmpl").read_text()
     for key, value in values.items():

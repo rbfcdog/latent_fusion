@@ -109,8 +109,29 @@ def backtest():
     save(fig, "ic_por_ano_78.png")
 
 
+def replication():
+    if not (BT / "result.json").exists():
+        return
+    result = json.loads((BT / "result.json").read_text())
+    new = result["H1"]
+    rows = [("16 ativos, desenvolvimento\ngpt-4o-mini (selecionado)", 0.035, 0.035 / 1.34, GOLD),
+            ("16 ativos, desenvolvimento\nLlama 3.3", -0.015, 0.015 / 0.52, WHITE),
+            ("78 ativos novos\ngpt-4o-mini", new["mean_ic"], new["nw"]["se"], GREEN if new["mean_ic"] > 0 else RED)]
+    fig, ax = canvas("O sinal do desenvolvimento não replicou em ativos novos", "", "IC de Spearman médio (IC95%)", size=(11, 6.5))
+    for i, (label, mean, se, color) in enumerate(rows):
+        ax.bar(i, mean, color=color, width=0.55, yerr=1.96 * se, ecolor="white", capsize=8)
+        ax.text(i, mean + (1.96 * se + 0.004) * (1 if mean >= 0 else -1), f"{mean:+.3f}".replace(".", ","), color="white", ha="center",
+                va="bottom" if mean >= 0 else "top", fontsize=14)
+    ax.set_ylim(-0.1, 0.11)
+    ax.set_xticks(range(len(rows)))
+    ax.set_xticklabels([r[0] for r in rows], color="white", fontsize=12)
+    ax.axhline(0, color=WHITE, ls="--", alpha=0.4)
+    save(fig, "replicacao_ic.png")
+
+
 if __name__ == "__main__":
     equity()
     excess_bars()
     power()
     backtest()
+    replication()

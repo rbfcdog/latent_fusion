@@ -27,9 +27,45 @@
 Comparamos, em 16 ativos da NASDAQ/NYSE e 89 sessões (15/06 a 20/10/2026), um modelo residual de atenção (fusão texto$\times$série temporal), o comitê Llama 3.3 70B, um baseline numérico, momentum e comprar e manter, num protocolo pareado com a mesma informação, o mesmo calendário e custo de 10 bps. O Llama terminou em 8,49\% contra 8,50\% do comprar e manter; a atenção terminou em $-1{,}46\%$ e \textbf{não reproduziu} os 13,81\% de uma execução anterior com os mesmos dados. Um braço adicional com o gpt-4o-mini (corte de treino anterior à janela) terminou em 11,53\%, mas a diferença para o comprar e manter tem $p=0{,}71$ e nenhum braço se distingue de sortear quatro ativos (menor $p=0{,}19$). Mostramos que a janela de teste não tem poder para a pergunta feita, estimamos o IC do mesmo modelo em 78 ativos que não participaram da escolha do modelo (IC de $-0{,}013$, $p=0.92$, sem replicação) e descrevemos o estudo prospectivo pré-registrado e congelado em 11/12/2026, com 94 ativos e 104 decisões semanais, desenhado para uma confirmação estatisticamente válida.
 \end{abstract}
 
+\begin{center}
+\fbox{\parbox{0.94\textwidth}{\small
+\textbf{Resumo executivo}
+\begin{itemize}\itemsep=1pt
+\item Nenhum braço (atenção, Llama, numérico, momentum, gpt-4o-mini) superou o comprar e manter com validade estatística; todos os intervalos incluem zero e nenhum se distingue de sortear quatro ativos.
+\item A atenção não é reproduzível: 13,81\% numa execução e $-1{,}46\%$ na seguinte, com os mesmos dados.
+\item O gpt-4o-mini (11,53\%) ficou 3 pontos acima, mas o sinal do desenvolvimento \textbf{não replicou} em 78 ativos novos (IC $-0{,}013$, $p=0,919$).
+\item A confirmação é o estudo prospectivo congelado em 11/12/2026: 94 ativos, 104 decisões semanais, primeira em 18/12/2026.
+\end{itemize}}}
+\end{center}
+
 \section{Pergunta, dados e protocolo}
 
 A pergunta é se informação textual e modelos de linguagem agregam valor de seleção de ativos acima do mercado, após custos. O painel tem 16 ativos (ADBE, AAPL, AMZN, BABA, COST, CVX, GILD, GOOGL, JPM, META, MSFT, NKE, NVDA, PYPL, QCOM, TSLA), 41 retornos conhecidos por ativo e até 8 manchetes por decisão. Foram 19 decisões semanais (12/06 a 16/10/2026) e 89 sessões valorizadas (15/06 a 20/10/2026). Cada braço escolhe um Top 4 de pesos iguais, executado no fechamento seguinte, com custo de 10 bps e rebalanceamento só na troca de cesta. Atenção e numérico usam rankings Borda de três sementes (42, 43, 44); o Llama usa um comitê de três analistas (tendência, reversão, risco) agregado por Borda. Treino até 02/02/2026, validação até 11/06/2026. O comprar e manter é o benchmark obrigatório e vem sempre junto das curvas.
+
+\section{Visão consolidada dos braços}
+
+\begin{table}[H]
+\centering
+\caption{Todos os braços na janela de teste (89 sessões, 10 bps). $p$ contra o comprar e manter: diferença diária líquida, HAC5, bilateral. $p$ contra sorteio: excesso Top-4 semanal por permutação, unilateral (18 decisões).}
+\begin{tabular}{lrrrr}
+\toprule
+Braço & Retorno líquido & Sharpe & $p$ vs.\ comprar e manter & $p$ vs.\ sorteio \\
+\midrule
+Comprar e manter & 8,50\% & 1,64 & --- & --- \\
+gpt-4o-mini (news) & 11,53\% & 1,44 & 0,71 & 0,19 \\
+Llama 3.3 (comitê) & 8,49\% & 1,16 & 0,97 & 0,32 \\
+Momentum Top 4 & 3,40\% & 0,51 & 0,67 & 0,60 \\
+Numérico (Borda) & 2,10\% & 0,42 & 0,50 & 0,58 \\
+Atenção (Borda) & $-1{,}46$\% & $-0{,}13$ & 0,22 & 0,70 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{images/replicacao_ic.png}
+\caption{IC médio com IC95\% nos 16 ativos do desenvolvimento e nos 78 ativos novos.}
+\end{figure}
 
 \section{Resultados do experimento pareado (execução \texttt{paired\_v3})}
 
