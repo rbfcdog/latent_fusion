@@ -24,7 +24,7 @@
 \maketitle
 
 \begin{abstract}
-Comparamos, em 16 ativos da NASDAQ/NYSE e 89 sessões (15/06 a 20/10/2026), um modelo residual de atenção (fusão texto$\times$série temporal), o comitê Llama 3.3 70B, um baseline numérico, momentum e comprar e manter, num protocolo pareado com a mesma informação, o mesmo calendário e custo de 10 bps. O Llama terminou em 8,49\% contra 8,50\% do comprar e manter; a atenção terminou em $-1{,}46\%$ e \textbf{não reproduziu} os 13,81\% de uma execução anterior com os mesmos dados. Um braço adicional com o gpt-4o-mini (corte de treino anterior à janela) terminou em 11,53\%, mas a diferença para o comprar e manter tem $p=0{,}71$ e nenhum braço se distingue de sortear quatro ativos (menor $p=0{,}19$). Mostramos que a janela de teste não tem poder para a pergunta feita, estimamos o IC do mesmo modelo em 78 ações americanas que não participaram da escolha do modelo (IC de $-0{,}013$, $p=0.92$, sem replicação) e em 44 ações da B3, com notícias em português (IC de $-0{,}002$, $p=0,57$) e descrevemos o estudo prospectivo pré-registrado e congelado em 11/12/2026, com 94 ativos e 104 decisões semanais, desenhado para uma confirmação estatisticamente válida.
+Comparamos, em 16 ativos da NASDAQ/NYSE e 89 sessões (15/06 a 20/10/2026), um modelo residual de atenção (fusão texto$\times$série temporal), o comitê Llama 3.3 70B, um baseline numérico, momentum e comprar e manter, num protocolo pareado com a mesma informação, o mesmo calendário e custo de 10 bps. O Llama terminou em 8,49\% contra 8,50\% do comprar e manter; a atenção terminou em $-1{,}46\%$ e \textbf{não reproduziu} os 13,81\% de uma execução anterior com os mesmos dados. Um braço adicional com o gpt-4o-mini (corte de treino anterior à janela) terminou em 11,53\%, mas a diferença para o comprar e manter tem $p=0{,}71$ e nenhum braço se distingue de sortear quatro ativos (menor $p=0{,}19$). Mostramos que a janela de teste não tem poder para a pergunta feita, estimamos o IC do mesmo modelo em 78 ações americanas que não participaram da escolha do modelo (IC de $-0{,}013$, $p=0.92$, sem replicação) e em 44 ações da B3, com notícias em português (IC de $-0{,}002$, $p=0{,}57$) e descrevemos o estudo prospectivo pré-registrado e congelado em 11/12/2026, com 94 ativos e 104 decisões semanais, desenhado para uma confirmação estatisticamente válida.
 \end{abstract}
 
 \begin{center}
@@ -33,7 +33,7 @@ Comparamos, em 16 ativos da NASDAQ/NYSE e 89 sessões (15/06 a 20/10/2026), um m
 \begin{itemize}\itemsep=1pt
 \item Nenhum braço (atenção, Llama, numérico, momentum, gpt-4o-mini) superou o comprar e manter com validade estatística; todos os intervalos incluem zero e nenhum se distingue de sortear quatro ativos.
 \item A atenção não é reproduzível: 13,81\% numa execução e $-1{,}46\%$ na seguinte, com os mesmos dados.
-\item O gpt-4o-mini (11,53\%) ficou 3 pontos acima, mas o sinal do desenvolvimento \textbf{não replicou} em 78 ativos novos (IC $-0{,}013$, $p=0,919$) nem em 44 ações da B3 (IC $-0{,}002$, $p=0,57$). Nos dois mercados juntos o IC foi de $-0{,}008$ (IC95\% [$-0{,}023$; 0,007], $p=0,81$).
+\item O gpt-4o-mini (11,53\%) ficou 3 pontos acima, mas o sinal do desenvolvimento \textbf{não replicou} em 78 ativos novos (IC $-0{,}013$, $p=0{,}919$) nem em 44 ações da B3 (IC $-0{,}002$, $p=0{,}57$). Nos dois mercados juntos o IC foi de $-0{,}008$ (IC95\% [$-0{,}023$; 0,007], $p=0{,}81$).
 \item A confirmação é o estudo prospectivo congelado em 11/12/2026: 94 ativos, 104 decisões semanais, primeira em 18/12/2026.
 \end{itemize}}}
 \end{center}
@@ -176,7 +176,7 @@ Placebo aleatório & 0,004 & 0,37 & --- \\
 
 A diferença do IC contra o momentum tem $p=$ 0,56 (inversão de sinais). O excesso Top-10 sobre o equal-weight, com custo de 10 bps, foi de $-0{,}10$\% bruto e $-0{,}25$\% líquido por semana para o gpt-4o-mini, contra 0,08\% líquido do momentum.
 
-\textbf{Leitura.} O IC médio de $-0{,}013$ (IC95\% de Newey-West $[-0.033;\,0.007]$) não se distingue de zero nem do placebo aleatório (0,004). O limite superior, 0.007, está bem abaixo dos 0,035 vistos no desenvolvimento nos 16 ativos. O $t$ de cerca de 1,3 que apareceu lá não replicou em ativos novos, e ruído e seleção explicam isso sem esforço. O momentum de 20 sessões também ficou em zero, e o Top-10 do modelo, líquido de custo, ficou abaixo do equal-weight.
+\textbf{Leitura.} Nas 78 ações americanas, o IC médio de $-0{,}013$ (IC95\% de Newey-West [$-0{,}033$; 0,007]) não se distingue de zero nem do placebo aleatório (0,004). O limite superior, 0,007, está bem abaixo dos 0,035 vistos no desenvolvimento nos 16 ativos. O $t$ de cerca de 1,3 que apareceu lá não replicou em ativos novos, e ruído e seleção explicam isso sem esforço. Nelas, o momentum de 20 sessões também ficou em zero, e o Top-10 do modelo, líquido de custo, ficou abaixo do equal-weight.
 
 \begin{figure}[H]
 \centering
@@ -216,7 +216,7 @@ Placebo aleatório, juntos & $-0{,}008$ & --- & --- & --- \\
 \end{tabular}
 \end{table}
 
-Na B3 o IC foi de $-0{,}002$ ([$-0{,}029$; 0,025]), indistinguível de zero. O momentum de 20 sessões chegou a 0,026 ($t=1,53$) e o placebo aleatório a $-0{,}019$, o que dá uma ideia do tamanho do ruído: um $t$ de módulo próximo de 1,5 aparece em sinais sem informação. Na análise conjunta, o modelo ficou $-0{,}015$ abaixo do momentum ($p=0,84$, inversão de sinais), e o IC conjunto por ano foi de $-0{,}016$ em 2024, $-0{,}013$ em 2025 e 0,009 em 2026. O Top-10 do modelo na B3 teve excesso líquido de $-0{,}26$\% por semana contra o equal-weight. Os ICs dos dois mercados quase não se correlacionam ($-0{,}07$), então os dois resultados são praticamente independentes. Juntos, o IC médio é $-0{,}008$ ([$-0{,}023$; 0,007]), e o limite superior fica abaixo dos 0,035 do desenvolvimento.
+Na B3 o IC foi de $-0{,}002$ ([$-0{,}029$; 0,025]), indistinguível de zero. O momentum de 20 sessões chegou a 0,026 ($t=1{,}53$) e o placebo aleatório a $-0{,}019$, o que dá uma ideia do tamanho do ruído: um $t$ de módulo próximo de 1,5 aparece em sinais sem informação. Na análise conjunta, o modelo ficou 0,015 abaixo do momentum ($p=0{,}84$, inversão de sinais), e o IC conjunto por ano foi de $-0{,}016$ em 2024, $-0{,}013$ em 2025 e 0,009 em 2026. O Top-10 do modelo na B3 teve excesso líquido de $-0{,}26$\% por semana contra o equal-weight. Os ICs dos dois mercados quase não se correlacionam ($-0{,}07$), então os dois resultados são praticamente independentes. Juntos, o IC médio é $-0{,}008$ ([$-0{,}023$; 0,007]), e o limite superior fica abaixo dos 0,035 do desenvolvimento.
 
 \begin{figure}[H]
 \centering
@@ -321,7 +321,7 @@ Duas consequências. Primeiro, o número de 13,81\% da atenção não deve mais 
     \item Nenhum braço demonstra vantagem sobre o comprar e manter com validade estatística. O Llama empatou (8,49\% contra 8,50\%); a atenção ficou abaixo; o gpt-4o-mini ficou 3 pontos acima, compatível com sorte ($p=0{,}19$ a $0{,}26$ contra sorteio).
     \item O retorno da atenção neste painel não é estável entre execuções (13,81\% contra $-1{,}46\%$).
     \item Um modelo com corte anterior a 2024 elimina as falhas de formato e evita o risco de memorização da janela, sem ganho de sinal significativo no teste.
-    \item Em 78 ativos que não participaram da escolha, o IC do gpt-4o-mini foi $-0{,}013$ ($p=0.92$): o sinal do desenvolvimento não replicou. Isso reduz a expectativa de que o estudo prospectivo rejeite $H_1$; ele continua válido e informativo, inclusive para um resultado nulo. O mesmo vale para a B3 (IC de $-0{,}002$, $p=0,57$), de modo que não há sinal do modelo em nenhum dos dois mercados, nem na análise conjunta (IC de $-0{,}008$, IC95\% [$-0{,}023$; 0,007], $p=0,81$).
+    \item Em 78 ativos que não participaram da escolha, o IC do gpt-4o-mini foi $-0{,}013$ ($p=0.92$): o sinal do desenvolvimento não replicou. Isso reduz a expectativa de que o estudo prospectivo rejeite $H_1$; ele continua válido e informativo, inclusive para um resultado nulo. O mesmo vale para a B3 (IC de $-0{,}002$, $p=0{,}57$), de modo que não há sinal do modelo em nenhum dos dois mercados, nem na análise conjunta (IC de $-0{,}008$, IC95\% [$-0{,}023$; 0,007], $p=0{,}81$).
     \item A confirmação depende do estudo prospectivo congelado, com 104 decisões semanais e poder de cerca de 84\% apenas se o IC verdadeiro for cerca de 0,035.
 \end{enumerate}
 

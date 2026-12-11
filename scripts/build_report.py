@@ -52,10 +52,10 @@ def main():
         verdict = (f"O IC médio de {num(h1['mean_ic'])} é sugestivo, mas não passa o nível pré-registrado de 0,0125.")
         conclusion = "Nos 78 ativos novos o IC foi positivo, mas abaixo do nível pré-registrado."
     else:
-        verdict = (f"O IC médio de {num(h1['mean_ic'])} (IC95\\% de Newey-West $[{lo:.3f};\\,{hi:.3f}]$) não se distingue de zero nem do placebo aleatório "
-                   f"({num(BT['random_placebo']['mean_ic'])}). O limite superior, {hi:.3f}, está bem abaixo dos 0,035 vistos no desenvolvimento nos 16 ativos. "
+        verdict = (f"Nas 78 ações americanas, o IC médio de {num(h1['mean_ic'])} (IC95\\% de Newey-West {ci([lo, hi])}) não se distingue de zero nem do placebo aleatório "
+                   f"({num(BT['random_placebo']['mean_ic'])}). O limite superior, {num(hi)}, está bem abaixo dos 0,035 vistos no desenvolvimento nos 16 ativos. "
                    "O $t$ de cerca de 1,3 que apareceu lá não replicou em ativos novos, e ruído e seleção explicam isso sem esforço. "
-                   "O momentum de 20 sessões também ficou em zero, e o Top-10 do modelo, líquido de custo, ficou abaixo do equal-weight.")
+                   "Nelas, o momentum de 20 sessões também ficou em zero, e o Top-10 do modelo, líquido de custo, ficou abaixo do equal-weight.")
         conclusion = ("Em 78 ativos que não participaram da escolha, o IC do gpt-4o-mini foi "
                       f"{num(h1['mean_ic'])} ($p={h1['p_permutation']:.2f}$): o sinal do desenvolvimento não replicou. "
                       "Isso reduz a expectativa de que o estudo prospectivo rejeite $H_1$; ele continua válido e informativo, inclusive para um resultado nulo.")
@@ -79,7 +79,7 @@ def main():
         "pool_t": num(POOL["pooled_equal_weight"]["t_nw"], 2), "pool_p": num(POOL["pooled_equal_weight"]["p_sign_flip"], 2),
         "pool_ci": ci(POOL["pooled_equal_weight"]["ci95"]), "pool_corr": num(POOL["correlation_between_markets"], 2),
         "pool_mom": num(POOL["momentum20"]["mean_ic"]), "pool_mom_t": num(POOL["momentum20"]["t_nw"], 2), "pool_plc": num(POOL["placebo"]["mean_ic"]),
-        "pool_diff": num(POOL["model_minus_momentum"]["mean_ic"]), "pool_diff_p": num(POOL["model_minus_momentum"]["p_sign_flip"], 2),
+        "pool_diff": num(abs(POOL["model_minus_momentum"]["mean_ic"])), "pool_diff_p": num(POOL["model_minus_momentum"]["p_sign_flip"], 2),
         "pool_y24": num(POOL["by_year"]["2024"]["mean_ic"]), "pool_y25": num(POOL["by_year"]["2025"]["mean_ic"]), "pool_y26": num(POOL["by_year"]["2026"]["mean_ic"]),
         "us_t": num(POOL["us78"]["t_nw"], 2), "tab_all": all_table(), "bt_verdict": verdict, "bt_conclusion": conclusion,
     }
@@ -87,6 +87,7 @@ def main():
     for key, value in values.items():
         short = short.replace(f"@@{key}@@", value)
     assert "@@" not in short
+    short = re.sub(r"([pt])=(\d),(\d+)\$", r"\1=\2{,}\3$", short)
     Path("latex/relatorio_resumido.tex").write_text(short)
     text = Path("latex/relatorio_final.tex.tmpl").read_text()
     for key, value in values.items():
@@ -96,6 +97,7 @@ def main():
     tail = re.sub(r"\\texttt\{([^{}]*)\}", lambda m: "\\texttt{" + re.sub(r"[0-9a-f]{64}", lambda h: "\\allowbreak ".join(h.group()[i:i + 8] for i in range(0, 64, 8)),
                   m.group(1).replace("\\_", "\\_\\allowbreak ").replace("/", "/\\allowbreak ")) + "}", tail)
     text = head + "\\appendix" + tail
+    text = re.sub(r"([pt])=(\d),(\d+)\$", r"\1=\2{,}\3$", text)
     Path("latex/relatorio_final.tex").write_text(text)
 
 
