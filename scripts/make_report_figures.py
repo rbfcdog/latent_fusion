@@ -113,11 +113,14 @@ def replication():
     if not (BT / "result.json").exists():
         return
     result = json.loads((BT / "result.json").read_text())
+    pooled = json.loads(Path("outputs/backtest_b3_20261211/pooled_markets.json").read_text())
     new = result["H1"]
-    rows = [("16 ativos, desenvolvimento\ngpt-4o-mini (selecionado)", 0.035, 0.035 / 1.34, GOLD),
-            ("16 ativos, desenvolvimento\nLlama 3.3", -0.015, 0.015 / 0.52, WHITE),
-            ("78 ativos novos\ngpt-4o-mini", new["mean_ic"], new["nw"]["se"], GREEN if new["mean_ic"] > 0 else RED)]
-    fig, ax = canvas("O sinal do desenvolvimento não replicou em ativos novos", "", "IC de Spearman médio (IC95%)", size=(11, 6.5))
+    rows = [("16 ativos (desenv.)\ngpt-4o-mini\nselecionado", 0.035, 0.035 / 1.34, GOLD),
+            ("16 ativos (desenv.)\nLlama 3.3", -0.015, 0.015 / 0.52, WHITE),
+            ("78 ações dos EUA\nnovas\ngpt-4o-mini", new["mean_ic"], new["nw"]["se"], CYAN),
+            ("44 ações da B3\ngpt-4o-mini", pooled["b3"]["mean_ic"], pooled["b3"]["se_nw"], GREEN),
+            ("EUA novas e B3\njuntas", pooled["pooled_equal_weight"]["mean_ic"], pooled["pooled_equal_weight"]["se_nw"], PURPLE)]
+    fig, ax = canvas("O sinal do desenvolvimento não replicou em ativos novos nem na B3", "", "IC de Spearman médio (IC95%)", size=(12, 6.5))
     for i, (label, mean, se, color) in enumerate(rows):
         ax.bar(i, mean, color=color, width=0.55, yerr=1.96 * se, ecolor="white", capsize=8)
         ax.text(i, mean + (1.96 * se + 0.004) * (1 if mean >= 0 else -1), f"{mean:+.3f}".replace(".", ","), color="white", ha="center",

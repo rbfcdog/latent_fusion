@@ -3,6 +3,12 @@ import re
 from pathlib import Path
 
 BT = json.loads(Path("outputs/backtest_novos_ativos_20261211/result.json").read_text())
+B3 = json.loads(Path("outputs/backtest_b3_20261211/result.json").read_text())
+POOL = json.loads(Path("outputs/backtest_b3_20261211/pooled_markets.json").read_text())
+
+
+def ci(pair):
+    return f"[{num(pair[0])}; {num(pair[1])}]"
 
 
 def num(x, nd=3, plus=False):
@@ -65,7 +71,14 @@ def main():
         "bt_topk_gross": num(topk["gpt4omini_news"]["gross_mean_pct_5d"], 2), "bt_topk_net": num(topk["gpt4omini_news"]["net_mean_pct_5d"], 2),
         "bt_mom_topk_net": num(topk["momentum20"]["net_mean_pct_5d"], 2),
         "bt_headline": f"IC de {num(h1['mean_ic'])}, $p={h1['p_permutation']:.2f}$, sem replicação" if h1["p_permutation"] > 0.05 else f"IC de {num(h1['mean_ic'])}, $p={h1['p_permutation']:.3f}$",
-        "tab_all": all_table(), "bt_verdict": verdict, "bt_conclusion": conclusion,
+        "b3_decisions": str(B3["decisions"]), "b3_assets": str(B3["assets"]), "b3_ic": num(B3["H1"]["mean_ic"]), "b3_t": num(B3["H1"]["nw"]["t"], 2),
+        "b3_p": num(B3["H1"]["p_permutation"], 2), "b3_ci": ci(POOL["b3"]["ci95"]), "b3_news": num(B3["mean_assets_with_news"], 1),
+        "b3_nonzero": num(B3["mean_nonzero_scores"], 1), "b3_mom_ic": num(B3["momentum20"]["mean_ic"]), "b3_mom_t": num(B3["momentum20"]["nw"]["t"], 2),
+        "b3_placebo_ic": num(B3["random_placebo"]["mean_ic"]), "b3_topk_net": num(B3["topk_excess_vs_equal_weight"]["gpt4omini_news"]["net_mean_pct_5d"], 2),
+        "us_ci": ci(POOL["us78"]["ci95"]), "us_p": num(BT["H1"]["p_permutation"], 2), "pool_ic": num(POOL["pooled_equal_weight"]["mean_ic"]),
+        "pool_t": num(POOL["pooled_equal_weight"]["t_nw"], 2), "pool_p": num(POOL["pooled_equal_weight"]["p_sign_flip"], 2),
+        "pool_ci": ci(POOL["pooled_equal_weight"]["ci95"]), "pool_corr": num(POOL["correlation_between_markets"], 2),
+        "us_t": num(POOL["us78"]["t_nw"], 2), "tab_all": all_table(), "bt_verdict": verdict, "bt_conclusion": conclusion,
     }
     short = Path("latex/relatorio_resumido.tex.tmpl").read_text()
     for key, value in values.items():
