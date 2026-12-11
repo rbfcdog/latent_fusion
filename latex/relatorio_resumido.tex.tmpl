@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[brazilian]{babel}
 \usepackage{amsmath, amssymb}
-\usepackage[margin=2.3cm]{geometry}
+\usepackage[margin=2.0cm]{geometry}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{hyperref}
@@ -16,7 +16,7 @@
 \renewcommand{\texttt}[1]{{\ttfamily\hyphenchar\font=`\-\relax #1}}
 \emergencystretch=3em
 
-\title{Atenção, Llama e gpt-4o-mini contra comprar e manter\\\large Versão resumida (leitura rápida)}
+\title{Atenção, Llama e gpt-4o-mini contra comprar e manter\\\large Versão resumida (a completa está em \texttt{completo.tex})}
 \author{Rodrigo Banin Ferraz de Camargo \\ \textit{Instituto de Computação -- UNICAMP} \\ \textit{Orientador: Prof.\ Dr.\ Allan Mariano de Souza}}
 \date{11 de dezembro de 2026}
 
@@ -76,7 +76,7 @@ gpt-4o-mini & $-8{,}3\%$ & 1,18 & $+5{,}1\%$ & [$-39{,}6\%$; $+58{,}4\%$] \\
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.88\textwidth]{images/equity_v3_gpt.png}
+\includegraphics[width=0.78\textwidth]{images/equity_v3_gpt.png}
 \caption{Curvas de equity líquidas de custos, com o comprar e manter tracejado.}
 \end{figure}
 
@@ -114,12 +114,6 @@ quant & gpt-4o-mini & $-0{,}004$ & $-0{,}15$ & $+0{,}12$ ($t=+0{,}64$) & \\
     \item \textbf{Seleção.} O gpt-4o-mini foi escolhido por ter ido melhor no desenvolvimento ($t=1{,}41$); sem correção, o $p$ do teste é otimista, e desenvolvimento e teste não são independentes.
 \end{itemize}
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.78\textwidth]{images/excesso_top4_permutacao.png}
-\caption{Excesso Top-4 médio por semana por braço, com o menor efeito detectável.}
-\end{figure}
-
 \section{Replicação em 78 ativos novos}
 Para estimar o efeito sem usar ativos que influenciaram a escolha, o mesmo modelo, prompt e regras foram aplicados aos 78 ativos do universo v2 fora dos 16 originais, em @@bt_decisions@@ decisões semanais (@@bt_first@@ a @@bt_last@@), com o desenho registrado antes da primeira chamada. Notícias retrospectivas (Google News em janelas de 30 dias), usadas só com \texttt{published\_at} até o fechamento da decisão. Em média, @@bt_news@@ ativos por decisão tinham alguma manchete e o modelo deu nota diferente de zero a @@bt_nonzero@@; 0 falhas de formato.
 
@@ -142,18 +136,12 @@ Placebo aleatório & @@bt_placebo_ic@@ & @@bt_placebo_t@@ & --- \\
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.8\textwidth]{images/replicacao_ic.png}
+\includegraphics[width=0.66\textwidth]{images/replicacao_ic.png}
 \caption{IC médio com IC95\% no desenvolvimento (16 ativos) e nos 78 ativos novos.}
 \end{figure}
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.8\textwidth]{images/ic_acumulado_78.png}
-\caption{IC médio acumulado nos 78 ativos novos, com faixa de $\pm2$ erros-padrão sob a hipótese nula.}
-\end{figure}
-
 \section{Estudo prospectivo (congelado em 11/12/2026)}
-Congelado em 11/12/2026 02:26 UTC, antes da primeira janela. Protocolo em \texttt{config/prospective\_study\_v2.json} (SHA-256 \texttt{c881e52c...afc58}). Universo de 94 ações, 104 decisões semanais (18/12/2026 a 08/12/2028), braço primário gpt-4o-mini \texttt{news}; secundários Llama 3.3 (mesmo prompt), momentum de 20 sessões e placebo.
+Congelado em 11/12/2026 02:26 UTC, antes da primeira janela. Protocolo com SHA-256 iniciado em \texttt{c881e52c}. Universo de 94 ações, 104 decisões semanais (18/12/2026 a 08/12/2028), braço primário gpt-4o-mini \texttt{news}; secundários Llama 3.3 (mesmo prompt), momentum de 20 sessões e placebo.
 
 \begin{table}[H]
 \centering
@@ -172,31 +160,14 @@ Sem misturar desenvolvimento e teste & Datas só posteriores ao congelamento; de
 \caption{Como cada exigência de validade foi atendida. Há livro-razão com hash encadeado e 15 testes automatizados.}
 \end{table}
 
-\begin{table}[H]
-\centering
-\small
-\begin{tabular}{lrr}
-\toprule
-IC verdadeiro & Poder (104 decisões, nível 0,0125) & Decisões para 80\% de poder \\
-\midrule
-0,0175 (metade do desenvolvimento) & 27\% & cerca de 370 \\
-0,035 (desenvolvimento, inflado) & 84\% & 94 \\
-0,050 & 99\% & 47 \\
-\bottomrule
-\end{tabular}
-\caption{Menor IC detectável com 80\% de poder: 0,033. Como o IC não replicou nos 78 ativos novos, um resultado nulo é plausível e informativo.}
-\end{table}
+Poder do teste primário (nível 0,0125, 104 decisões): 84\% se o IC verdadeiro for 0,035 (valor do desenvolvimento, inflado), 27\% se for 0,0175 e 99\% se for 0,05; o menor IC detectável com 80\% de poder é 0,033. Como o IC não replicou nos 78 ativos novos, um resultado nulo é plausível e informativo.
 
 \section{Limitações e próximos passos}
 \begin{itemize}
-    \item Notícias do RSS têm \texttt{first\_seen\_at} posterior à avaliação; a política \texttt{retrospective\_publication} não certifica disponibilidade \emph{point-in-time}.
-    \item Os prompts do Llama foram reescritos depois de ver resultados anteriores e congelados antes da execução v3; sem correção para a seleção entre execuções, modelos e variantes.
-    \item O corte de treino do gpt-4o-mini vem do fabricante; o pós-treino pode conter informação posterior.
-    \item Janela de teste curta: 89 sessões e 19 decisões.
+    \item Notícias do RSS têm \texttt{first\_seen\_at} posterior à avaliação; notícias retrospectivas, sem garantia \emph{point-in-time}.
+    \item Prompts do Llama reescritos depois de ver resultados anteriores (congelados antes da execução v3); sem correção para a seleção entre execuções, modelos e variantes.
+    \item Corte de treino do gpt-4o-mini vem do fabricante; janela de teste curta (89 sessões, 19 decisões).
     \item \textbf{Próximos passos:} primeira decisão prospectiva em 18/12/2026 (16:30 em Nova York até 09:00 do pregão seguinte), uma por semana; recarregar o saldo da API (cerca de US\$ 0,41 em 11/12); repetir o treino da atenção para medir a dispersão; testar a carteira por tilt em torno do equal-weight em protocolo novo.
 \end{itemize}
-
-\medskip
-\noindent\textit{Versão completa com metodologia detalhada, validade estatística e procedência: arquivo \texttt{completo.tex} no projeto.}
 
 \end{document}
