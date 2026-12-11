@@ -239,6 +239,37 @@ O menor IC detectável com 80\% de poder em 104 decisões é 0,033. A estimativa
 \caption{Poder do teste primário em função do IC verdadeiro.}
 \end{figure}
 
+\section{O que mudou desde o relatório de 27/10/2026}
+
+\begin{table}[H]
+\centering
+\caption{Mesma janela, mesmos dados, universo, sementes e custo; só mudam o ambiente de treino e os prompts do Llama.}
+\small
+\begin{tabular}{lrrp{0.31\textwidth}}
+\toprule
+Braço & 27/10 (\texttt{historical\_v1}) & 11/12 (\texttt{paired\_v3}) & O que explica a diferença \\
+\midrule
+Atenção (Borda) & 13,81\% & $-1{,}46\%$ & Retreino em outro ambiente (Python 3.13, transformers 4.46.3, sentence-transformers 3.3.1, outra GPU). \\
+Numérico (Borda) & 2,28\% & 2,10\% & Mesmo motivo; diferença pequena. \\
+Momentum Top 4 & 3,40\% & 3,40\% & Determinístico, sem treino. \\
+Llama 3.3 & não executado & 8,49\% & Etapa executada em 11/12 com prompts por papel reescritos (tendência, reversão, risco). \\
+Comprar e manter & 8,50\% & 8,50\% & Sem mudança. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Duas consequências. Primeiro, o número de 13,81\% da atenção não deve mais ser citado como resultado: a mesma configuração dá $-1{,}46\%$ em outro ambiente, e seriam necessárias várias repetições para estimar a dispersão. Segundo, os prompts do Llama foram reescritos depois de ver resultados anteriores e congelados antes da execução v3; o resultado do Llama não é, portanto, um teste confirmatório.
+
+\section{Próximos passos}
+
+\begin{itemize}
+    \item \textbf{Estudo prospectivo (já congelado).} Primeira decisão em 18/12/2026, entre 16:30 (Nova York) e 09:00 do pregão seguinte; uma decisão por semana até 08/12/2028 (104 decisões). A análise inferencial é única, ao final; relatórios intermediários são só descritivos. Decisões perdidas contam IC $=0$, sem \emph{backfill}.
+    \item \textbf{Operação e custo.} Os comandos são manuais (\texttt{capture-prices}, \texttt{capture-news}, \texttt{decide}, depois \texttt{settle}). O saldo da API (cerca de US\$ 0,41 em 11/12/2026) precisa de recarga antes da primeira decisão. A estimativa de custo (cerca de US\$ 1,4 em dois anos com os dois braços) é extrapolada dos tokens do backtest e não foi medida por chamada.
+    \item \textbf{Resultado esperado.} Como o IC não replicou nos 78 ativos novos, a chance de rejeitar $H_1$ é baixa; um resultado nulo é informativo e é um desfecho possível do estudo.
+    \item \textbf{Carteira por tilt (trabalho futuro).} O protocolo congelado usa Top-4 de pesos iguais. A tese do projeto é uma carteira long-only em torno do equal-weight (tilt), menos concentrada. No desenvolvimento, o tilt do gpt-4o-mini obteve $t=1{,}56$ (93 decisões, sem significância). Testá-lo exigiria um novo protocolo pré-registrado, e a hipótese de que reduz o risco em relação ao Top-4 ainda não foi medida.
+    \item \textbf{Repetição da atenção.} Estimar a dispersão entre execuções (várias repetições do treino, com semente e ambiente registrados) antes de qualquer afirmação sobre o modelo de atenção.
+\end{itemize}
+
 \section{Limitações}
 
 \begin{itemize}
