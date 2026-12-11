@@ -1,0 +1,54 @@
+{
+ "decisoes_com_janela_5d_completa": 18,
+ "attention": {
+  "excesso_top4_medio_pct_5d": -0.247,
+  "p_unilateral_permutacao": 0.6968,
+  "acerto_vs_mediana": 0.5
+ },
+ "numeric": {
+  "excesso_top4_medio_pct_5d": -0.094,
+  "p_unilateral_permutacao": 0.5795,
+  "acerto_vs_mediana": 0.556
+ },
+ "momentum": {
+  "excesso_top4_medio_pct_5d": -0.118,
+  "p_unilateral_permutacao": 0.5981,
+  "acerto_vs_mediana": 0.5
+ },
+ "llama": {
+  "excesso_top4_medio_pct_5d": 0.239,
+  "p_unilateral_permutacao": 0.3153,
+  "acerto_vs_mediana": 0.5
+ },
+ "gpt4omini_news": {
+  "excesso_top4_medio_pct_5d": 0.439,
+  "p_unilateral_permutacao": 0.1864,
+  "acerto_vs_mediana": 0.556
+ },
+ "nulo_sd_pct": 0.49,
+ "efeito_minimo_detectavel_pct_5d_(p<0.05)": 0.812,
+ "cesta_aleatoria_vs_bh": {
+  "media": -0.0246,
+  "sd": 0.0839,
+  "p95": 0.125
+ },
+ "retorno_relativo_ao_bh": {
+  "attention": -0.0929,
+  "numeric": -0.0652,
+  "momentum": -0.0483,
+  "llama": -0.0004,
+  "gpt4omini_news": 0.027
+ },
+ "p_retorno_vs_aleatorio": {
+  "attention": 0.794,
+  "numeric": 0.68,
+  "momentum": 0.586,
+  "llama": 0.364,
+  "gpt4omini_news": 0.263
+ },
+ "potencia": {
+  "se_anual_diferenca": 0.25,
+  "sessoes_para_t2_com_efeito_observado": 2504,
+  "anos_equivalentes": 9.9
+ }
+}

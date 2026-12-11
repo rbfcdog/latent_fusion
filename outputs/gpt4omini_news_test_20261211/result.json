@@ -1,0 +1,77 @@
+{
+ "metrics": {
+  "total_return": 0.11532334953702739,
+  "annualized_return": 0.36211408912645515,
+  "alpha_annual": 0.051400055932869906,
+  "beta": 1.1769710794997978,
+  "max_drawdown": -0.08337049022901555,
+  "annualized_volatility": 0.23415653094333874,
+  "sharpe": 1.4354833415823662,
+  "sortino": 2.4098924749864494,
+  "calmar": 4.343432407938847,
+  "paired_mean_daily": 0.00037385766921835294,
+  "paired_se_hac": 0.0009916575493494253,
+  "paired_mean_annual": 0.09421213264302494,
+  "paired_ci95_annual_low": -0.39557836395095036,
+  "paired_ci95_annual_high": 0.5840026292370003
+ },
+ "total_return": 0.11643867288656429,
+ "vs_buy_hold": {
+  "hac5": {
+   "n_dates": 89,
+   "mean_improvement": 0.00037385766921835294,
+   "hac_lag": 5,
+   "hac_se": 0.0009916575493494253,
+   "hac_ci95_low": -0.0015697554125037715,
+   "hac_ci95_high": 0.002317470750940477,
+   "hac_p_two_sided": 0.7061715267348203,
+   "circular_block_sessions": 20,
+   "bootstrap_repetitions": 5000,
+   "bootstrap_ci95_low": -0.0011570218403180288,
+   "bootstrap_ci95_high": 0.0022074714080252207
+  },
+  "hac20": {
+   "n_dates": 89,
+   "mean_improvement": 0.00037385766921835294,
+   "hac_lag": 20,
+   "hac_se": 0.0007779564598745112,
+   "hac_ci95_low": -0.0011509089736759684,
+   "hac_ci95_high": 0.001898624312112674,
+   "hac_p_two_sided": 0.6308265884493716,
+   "circular_block_sessions": 20,
+   "bootstrap_repetitions": 5000,
+   "bootstrap_ci95_low": -0.0011570218403180288,
+   "bootstrap_ci95_high": 0.0022074714080252207
+  },
+  "cum_diff": 0.03033371737882984
+ },
+ "vs_llama": {
+  "hac5": {
+   "n_dates": 89,
+   "mean_improvement": 0.000322483092860834,
+   "hac_lag": 5,
+   "hac_se": 0.0010864272111826211,
+   "hac_ci95_low": -0.0018068751128813944,
+   "hac_ci95_high": 0.0024518412986030626,
+   "hac_p_two_sided": 0.7665970708323192,
+   "circular_block_sessions": 20,
+   "bootstrap_repetitions": 5000,
+   "bootstrap_ci95_low": -0.0011001954142859773,
+   "bootstrap_ci95_high": 0.0017625212272541825
+  },
+  "hac20": {
+   "n_dates": 89,
+   "mean_improvement": 0.000322483092860834,
+   "hac_lag": 20,
+   "hac_se": 0.0006320374036500816,
+   "hac_ci95_low": -0.0009162874551755301,
+   "hac_ci95_high": 0.001561253640897198,
+   "hac_p_two_sided": 0.6098918349965222,
+   "circular_block_sessions": 20,
+   "bootstrap_repetitions": 5000,
+   "bootstrap_ci95_low": -0.0011001954142859773,
+   "bootstrap_ci95_high": 0.0017625212272541825
+  },
+  "cum_diff": 0.030413994294528957
+ }
+}
