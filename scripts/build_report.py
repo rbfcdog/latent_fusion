@@ -55,7 +55,10 @@ def b3_table():
     mf = pd.read_csv(Path("outputs/paired_b3_colab_20261211/report_completo/metrics.csv"), index_col=0)
     p_llama = full["paired_llama"]["llama_menos_buy_hold"]["hac5"]["hac_p_two_sided"]
     lines.append(f"Llama 3.3 (comitê) & {num(mf.loc['llama', 'total_return'] * 100, 2)}\\% & {num(mf.loc['llama', 'sharpe'], 2)} & {num(p_llama, 2)} & {num(full['placebo_top4_aleatorio']['p_llama_ge'], 2)} \\\\")
+    g = json.loads(Path("outputs/paired_b3_colab_20261211/gpt4omini_16/result.json").read_text())
+    lines.append(f"gpt-4o-mini (news) & {num(g['total_return'] * 100, 2)}\\% & {num(g['metrics']['sharpe'], 2)} & {num(g['vs_buy_hold']['hac5']['hac_p_two_sided'], 2)} & {num(g['p_sorteio_ge'], 2)} \\\\")
     r["completo"] = full
+    r["gpt"] = g
     return "\n".join(lines), r
 
 
@@ -101,7 +104,7 @@ def main():
         "pool_diff": num(abs(POOL["model_minus_momentum"]["mean_ic"])), "pool_diff_p": num(POOL["model_minus_momentum"]["p_sign_flip"], 2),
         "pool_y24": num(POOL["by_year"]["2024"]["mean_ic"]), "pool_y25": num(POOL["by_year"]["2025"]["mean_ic"]), "pool_y26": num(POOL["by_year"]["2026"]["mean_ic"]),
         "us_t": num(POOL["us78"]["t_nw"], 2), "tab_all": all_table(), "tab_b3": b3_table()[0],
-        "b3p_att_num": num(b3_table()[1]["paired"]["attention_menos_numeric"]["hac5"]["hac_p_two_sided"], 2), "b3p_llama_att": num(b3_table()[1]["completo"]["paired_llama_minus_attention"]["primary_hac5"]["hac_p_two_sided"], 2), "b3p_llama_bh": num(b3_table()[1]["completo"]["paired_llama"]["llama_menos_buy_hold"]["hac5"]["hac_p_two_sided"], 2), "b3p_plc": num(b3_table()[1]["placebo_top4_aleatorio"]["media"] * 100, 1), "bt_verdict": verdict, "bt_conclusion": conclusion,
+        "b3p_att_num": num(b3_table()[1]["paired"]["attention_menos_numeric"]["hac5"]["hac_p_two_sided"], 2), "b3p_llama_att": num(b3_table()[1]["completo"]["paired_llama_minus_attention"]["primary_hac5"]["hac_p_two_sided"], 2), "b3p_llama_bh": num(b3_table()[1]["completo"]["paired_llama"]["llama_menos_buy_hold"]["hac5"]["hac_p_two_sided"], 2), "b3p_gpt_bh": num(b3_table()[1]["gpt"]["vs_buy_hold"]["hac5"]["hac_p_two_sided"], 2), "b3p_gpt_att": num(b3_table()[1]["gpt"]["vs_attention"]["hac5"]["hac_p_two_sided"], 2), "b3p_plc": num(b3_table()[1]["placebo_top4_aleatorio"]["media"] * 100, 1), "bt_verdict": verdict, "bt_conclusion": conclusion,
     }
     short = Path("latex/relatorio_resumido.tex.tmpl").read_text()
     for key, value in values.items():
