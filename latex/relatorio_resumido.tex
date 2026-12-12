@@ -25,7 +25,7 @@
 
 \begin{center}
 \fbox{\parbox{0.95\textwidth}{\small
-\textbf{Resumo.} Os agentes mostram potencial de superar o comprar e manter, mas os dados ainda não o demonstram: nenhum braço o superou com validade estatística. O Llama terminou praticamente empatado com o mercado (8,49\% contra 8,50\%). A atenção deu 13,81\% numa execução e $-1{,}46\%$ na seguinte, com os mesmos dados, e por isso não há um número estável para ela. O gpt-4o-mini fechou em 11,53\%, três pontos acima do mercado, com volatilidade 60\% maior (Sharpe 1,44 contra 1,64), e a diferença tem $p=0{,}71$ e o IC dele foi de $-0{,}013$ em 78 ações americanas novas ($p=0{,}919$) e de $-0{,}002$ em 44 ações da B3 ($p=0{,}57$). Nos dois mercados juntos (média semanal dos ICs, EUA e B3), o IC foi de $-0{,}008$ (IC95\% [$-0{,}023$; 0,007], $p=0{,}81$). Na B3, atenção (25,39\%) e numérico (21,92\%) também não se distinguiram do mercado (24,10\%; $p=0{,}89$ e $0{,}79$). A confirmação fica a cargo de um estudo prospectivo já congelado.}}
+\textbf{Resumo.} Os agentes mostram potencial de superar o comprar e manter, mas os dados ainda não o demonstram: nenhum braço o superou com validade estatística. O Llama terminou praticamente empatado com o mercado (8,49\% contra 8,50\%). A atenção deu 13,81\% numa execução e $-1{,}46\%$ na seguinte, com os mesmos dados, e por isso não há um número estável para ela. O gpt-4o-mini fechou em 11,53\%, três pontos acima do mercado, com volatilidade 60\% maior (Sharpe 1,44 contra 1,64), e a diferença tem $p=0{,}71$ e o IC dele foi de $-0{,}013$ em 78 ações americanas novas ($p=0{,}919$) e de $-0{,}002$ em 44 ações da B3 ($p=0{,}57$). Nos dois mercados juntos (média semanal dos ICs, EUA e B3), o IC foi de $-0{,}008$ (IC95\% [$-0{,}023$; 0,007], $p=0{,}81$). Na B3, atenção (25,39\%), numérico (21,92\%) e Llama (11,14\%) também não se distinguiram do mercado (24,10\%; $p=0{,}89$, $0{,}79$ e 0,24). A confirmação fica a cargo de um estudo prospectivo já congelado.}}
 \end{center}
 
 \section{O que foi feito}
@@ -33,7 +33,7 @@ O estudo cobre dois mercados, NASDAQ/NYSE e B3. A comparação pareada de todos 
 
 Atenção e numérico usam rankings Borda de três sementes (42, 43 e 44), com treino até 02/02/2026 e validação até 11/06/2026. O Llama 3.3 70B é um comitê de três analistas (tendência, reversão e risco) agregado por Borda, consultado pelo OpenRouter em 57 requisições que custaram US\$ 0,07. Momentum e comprar e manter servem de controle. O gpt-4o-mini entrou depois, como braço extra. O corte de treino dele é anterior à janela (cerca de outubro de 2023, segundo o fabricante), o que reduz o risco de ele ter visto os preços e as notícias do período. Ele recebe só as manchetes e dá nota de $-2$ a $2$ por ativo.
 
-Para testar se o sinal existe fora desse painel, aplicamos o mesmo modelo, com o mesmo prompt, a 78 ações americanas que não participaram da escolha e a 44 ações da B3, com manchetes em português, retornos em reais e uma seção transversal separada para cada mercado. Os resultados aparecem por mercado e juntos. Atenção, numérico, momentum e comprar e manter foram testados também em 16 ações da B3, as mais líquidas de 2025 (VALE3, PETR4, ITUB4, BBAS3, AXIA3, BBDC4, B3SA3, ABEV3, WEGE3, PRIO3, SBSP3, BPAC11, RENT3, SUZB3, ITSA4 e EQTL3), com o mesmo protocolo e as mesmas datas. O Llama não rodou na B3: o provedor (DeepInfra) recusou as chamadas com HTTP 429 em três tentativas declaradas.
+Para testar se o sinal existe fora desse painel, aplicamos o mesmo modelo, com o mesmo prompt, a 78 ações americanas que não participaram da escolha e a 44 ações da B3, com manchetes em português, retornos em reais e uma seção transversal separada para cada mercado. Os resultados aparecem por mercado e juntos. Atenção, numérico, momentum e comprar e manter foram testados também em 16 ações da B3, as mais líquidas de 2025 (VALE3, PETR4, ITUB4, BBAS3, AXIA3, BBDC4, B3SA3, ABEV3, WEGE3, PRIO3, SBSP3, BPAC11, RENT3, SUZB3, ITSA4 e EQTL3), com o mesmo protocolo e as mesmas datas. O Llama também foi concluído na B3 (19 decisões), depois de recusas do provedor (HTTP 429) em quatro tentativas, todas declaradas.
 
 \section{Resultados na janela de teste}
 \begin{table}[H]
@@ -73,12 +73,12 @@ Comprar e manter & 24,10\% & 2,62 & n.a. & n.a. \\
 Momentum Top 4 & 37,31\% & 2,54 & 0,33 & 0,03 \\
 Atenção (Borda) & 25,39\% & 3,08 & 0,89 & 0,26 \\
 Numérico (Borda) & 21,92\% & 2,22 & 0,79 & 0,42 \\
-Llama 3.3 (comitê) & não rodou & --- & --- & --- \\
+Llama 3.3 (comitê) & 11,14\% & 1,67 & 0,24 & 0,87 \\
 \bottomrule
 \end{tabular}
 \caption{Mesmas regras e colunas da tabela anterior, em reais, 19 decisões e 90 sessões. Sorteio: 2.000 cestas Top-4 aleatórias, com média de 20,4\% de retorno.}
 \end{table}
-Na B3 nenhum braço treinado superou o mercado: atenção contra numérico tem $p=0{,}76$. O momentum teve o maior retorno (37,31\%), mas contra comprar e manter o $p$ é 0,33, e o $p$ de 0,03 contra o sorteio não resiste à correção para vários braços (limiar $0{,}05/3$). O modelo de atenção dá resultados muito diferentes entre painéis (aqui $+25{,}39\%$, nos 16 americanos $-1{,}46\%$), o que é compatível com ruído.
+Na B3 nenhum braço superou o mercado: atenção contra numérico tem $p=0{,}76$, e o Llama (11,14\%) ficou treze pontos abaixo do comprar e manter ($p=0{,}24$) e abaixo da atenção ($p=0{,}07$), sem significância. O momentum teve o maior retorno (37,31\%), mas contra comprar e manter o $p$ é 0,33, e o $p$ de 0,03 contra o sorteio não resiste à correção para vários braços (limiar $0{,}05/3$). O modelo de atenção dá resultados muito diferentes entre painéis (aqui $+25{,}39\%$, nos 16 americanos $-1{,}46\%$), o que é compatível com ruído.
 
 \subsection*{A atenção não se reproduz}
 A execução de 27/10 deu 13,81\% para a atenção e a de 11/12 deu $-1{,}46\%$, com os mesmos dados, universo, sementes e janela. Só o ambiente do retreino mudou (Python 3.13, transformers 4.46.3, outra GPU), e basta para mover o resultado em cerca de 15 pontos. O número de 13,81\% não deve ser citado.
