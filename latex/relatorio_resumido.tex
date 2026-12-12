@@ -25,7 +25,7 @@
 
 \begin{center}
 \fbox{\parbox{0.95\textwidth}{\small
-\textbf{Resumo.} Os agentes mostram potencial de superar o comprar e manter, mas os dados ainda não o demonstram: nenhum braço o superou com validade estatística. O Llama terminou praticamente empatado com o mercado (8,49\% contra 8,50\%). A atenção deu 13,81\% numa execução e $-1{,}46\%$ na seguinte, com os mesmos dados, e por isso não há um número estável para ela. O gpt-4o-mini fechou em 11,53\%, três pontos acima do mercado, com volatilidade 60\% maior (Sharpe 1,44 contra 1,64), e a diferença tem $p=0{,}71$ e o IC dele foi de $-0{,}013$ em 78 ações americanas novas ($p=0{,}919$) e de $-0{,}002$ em 44 ações da B3 ($p=0{,}57$). Nos dois mercados juntos (média semanal dos ICs, EUA e B3), o IC foi de $-0{,}008$ (IC95\% [$-0{,}023$; 0,007], $p=0{,}81$). Na B3, atenção (25,39\%), numérico (21,92\%), Llama (11,14\%) e gpt-4o-mini (17,64\%) também não se distinguiram do mercado (24,10\%; $p=0{,}89$, $0{,}79$, 0,24 e 0,54). A confirmação fica a cargo de um estudo prospectivo já congelado.}}
+\textbf{Resumo.} Os agentes mostram potencial de superar o comprar e manter, mas os dados ainda não o demonstram: nenhum braço o superou com validade estatística, e o Llama sem notícias, em ativos novos, ficou significativamente abaixo. O Llama terminou praticamente empatado com o mercado (8,49\% contra 8,50\%). A atenção deu 13,81\% numa execução e $-1{,}46\%$ na seguinte, com os mesmos dados, e por isso não há um número estável para ela. O gpt-4o-mini fechou em 11,53\%, três pontos acima do mercado, com volatilidade 60\% maior (Sharpe 1,44 contra 1,64), e a diferença tem $p=0{,}71$ e o IC dele foi de $-0{,}013$ em 78 ações americanas novas ($p=0{,}919$) e de $-0{,}002$ em 44 ações da B3 ($p=0{,}57$). Nos dois mercados juntos (média semanal dos ICs, EUA e B3), o IC foi de $-0{,}008$ (IC95\% [$-0{,}023$; 0,007], $p=0{,}81$). Na B3, atenção (25,39\%), numérico (21,92\%), Llama (11,14\%) e gpt-4o-mini (17,64\%) também não se distinguiram do mercado (24,10\%; $p=0{,}89$, $0{,}79$, 0,24 e 0,54). A confirmação fica a cargo de um estudo prospectivo já congelado.}}
 \end{center}
 
 \section{O que foi feito}
@@ -56,7 +56,7 @@ Atenção (Borda) & $-1{,}46$\% & $-0{,}13$ & 0,22 & 0,70 \\
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.5\textwidth]{images/equity_v3_gpt.png}
+\includegraphics[width=0.42\textwidth]{images/equity_v3_gpt.png}
 \caption{Curvas de equity líquidas de custos, com o comprar e manter tracejado.}
 \end{figure}
 
@@ -79,7 +79,7 @@ gpt-4o-mini (news) & 17,64\% & 2,52 & 0,54 & 0,61 \\
 \end{tabular}
 \caption{Mesmas regras e colunas da tabela anterior, em reais, 19 decisões e 90 sessões. Sorteio: 2.000 cestas Top-4 aleatórias, com média de 20,4\% de retorno.}
 \end{table}
-Na B3 nenhum braço superou o mercado: atenção contra numérico tem $p=0{,}76$, o Llama (11,14\%) ficou treze pontos abaixo do comprar e manter ($p=0{,}24$) e o gpt-4o-mini (17,64\%) seis pontos abaixo ($p=0{,}54$), sem significância. O momentum teve o maior retorno (37,31\%), mas contra comprar e manter o $p$ é 0,33, e o $p$ de 0,03 contra o sorteio não resiste à correção para vários braços (limiar $0{,}05/3$). O modelo de atenção dá resultados muito diferentes entre painéis (aqui $+25{,}39\%$, nos 16 americanos $-1{,}46\%$), o que é compatível com ruído.
+Na B3 nenhum braço superou o mercado: atenção contra numérico tem $p=0{,}76$, o Llama (11,14\%) ficou treze pontos abaixo do comprar e manter ($p=0{,}24$) e o gpt-4o-mini (17,64\%) seis pontos abaixo ($p=0{,}54$), sem significância. O momentum teve o maior retorno (37,31\%), mas contra comprar e manter o $p$ é 0,33, e o $p$ de 0,03 contra o sorteio não resiste à correção para vários braços (limiar $0{,}05/3$). O modelo de atenção dá resultados muito diferentes entre painéis (aqui $+25{,}39\%$, nos 16 americanos $-1{,}46\%$), o que é compatível com ruído. Num teste pré-registrado em ativos novos, só com preços (2.961 chamadas), o consenso Llama ficou $-$23,19\% abaixo do mercado ($p=0{,}005$): o +71\% histórico não se repete.
 
 \subsection*{A atenção não se reproduz}
 A execução de 27/10 deu 13,81\% para a atenção e a de 11/12 deu $-1{,}46\%$, com os mesmos dados, universo, sementes e janela. Só o ambiente do retreino mudou (Python 3.13, transformers 4.46.3, outra GPU), e basta para mover o resultado em cerca de 15 pontos. O número de 13,81\% não deve ser citado.
@@ -116,7 +116,7 @@ Nas 78 ações americanas, o IC médio de $-0{,}013$ (IC95\% de Newey-West [$-0{
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.52\textwidth]{images/replicacao_ic.png}
+\includegraphics[width=0.44\textwidth]{images/replicacao_ic.png}
 \caption{IC médio com IC95\% no desenvolvimento (16 ativos), nos 78 ativos americanos novos, na B3 e nos dois mercados juntos.}
 \end{figure}
 

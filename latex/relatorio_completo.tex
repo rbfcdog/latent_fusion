@@ -253,6 +253,32 @@ Nenhum braço superou o mercado: a atenção ficou com 25,39\% contra 24,10\% do
 
 Os limites são os mesmos de antes: o período de mercado coincide com o dos 16 ativos, as notícias são retrospectivas e o modelo pode conhecer menos manchetes em português. Um estudo prospectivo irmão para a B3 (\texttt{src/fusion/prospective\_study\_b3.py}, com 15 testes) está implementado, mas ainda não foi congelado. Como o desvio do IC por decisão é maior com 44 ativos (cerca de 0,17), o menor IC detectável com 80\% de poder em 104 decisões é 0,051 só na B3, contra 0,033 nos 94 ativos americanos.
 
+\section{Consenso Llama fora da amostra, só com preços}\label{sec:heldout}
+Para testar o resultado histórico longo do consenso Llama (+71,18\% contra +49,46\% em 16 ações americanas) sem os problemas do desenho original, registramos antes de qualquer chamada (\texttt{docs/pre\_registro\_llama\_heldout.md}, commit \texttt{fe184fb}) um experimento em ativos que não participaram da escolha do desenho: 78 ações americanas novas (cinco painéis de 15 a 16) e 28 ações da B3 (dois painéis de 14), 141 decisões semanais por painel (02/02/2024 a 09/10/2026), o mesmo comitê de três analistas, Borda, Top 4 e 10 bps, \textbf{sem notícias}. Foram 2.961 chamadas (US\$2,24), sem falhas após repetição das requisições recusadas por sobrecarga do provedor. O teste primário é uma só hipótese: a diferença diária líquida contra o comprar e manter, média dos sete painéis, com erro padrão HAC de defasagem 5.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Painel & Llama & Comprar e manter & Momentum & $p$ vs.\ comprar e manter \\
+\midrule
+EUA 1 & 68,01\% & 63,30\% & 60,99\% & 0,82 \\
+EUA 2 & 23,89\% & 52,18\% & 44,20\% & 0,32 \\
+EUA 3 & 2,15\% & 38,32\% & 17,94\% & 0,2 \\
+EUA 4 & 13,97\% & 61,95\% & 94,98\% & 0,07 \\
+EUA 5 & -2,61\% & 44,00\% & 35,90\% & 0,07 \\
+B3 1 & -40,93\% & 25,50\% & -3,60\% & 0,01 \\
+B3 2 & 21,17\% & 29,10\% & 21,71\% & 0,94 \\
+\bottomrule
+\end{tabular}
+\caption{Retorno líquido acumulado, 10 bps, 141 decisões por painel. $p$: diferença diária líquida, HAC5, bilateral.}
+\end{table}
+
+\textbf{O critério de sucesso não foi atendido, e o sinal foi contrário.} Na média dos painéis o Llama ficou $-$23,19\% abaixo do comprar e manter em retorno acumulado ($-$9,9\% ao ano; IC95\% HAC5 de $-$16,9\% a $-$2,9\%; $p=0{,}005$). Nos EUA a diferença foi de $-$8,5\% ao ano ($p=0{,}024$) e na B3 de $-$13,4\% ($p=0{,}054$). Com 25 bps a diferença sobe para $-$17,8\% ao ano. O momentum de 20 sessões ficou perto do comprar e manter ($p=0{,}61$), de modo que a perda não é do desenho Top 4. A diferença foi maior na primeira metade do período ($-$13,6\% ao ano) do que na segunda ($-$6,3\%, $p=0{,}21$). Um painel domina o resultado (B3 1, $-$40,93\% contra +25,50\%).
+
+Leitura: em ativos novos, só com preços e com o desenho congelado, o consenso Llama \textbf{não superou} o comprar e manter; ficou significativamente abaixo. O histórico longo de +71\% vinha de ativos e de um desenho escolhidos depois de olhar os dados e não se repete. Isso não prova que o texto ou o modelo não agreguem valor: este teste não usa notícias e continua no mesmo período e regime de mercado dos anteriores. Só o estudo prospectivo decide.
+
 \section{Estudo prospectivo v2 (congelado em 11/12/2026)}
 
 A confirmação exige decisões tomadas depois do compromisso. O estudo foi congelado em 11/12/2026 02:26 UTC, antes da primeira janela (18/12/2026 16:30, Nova York). O protocolo (\texttt{config/prospective\_study\_v2.json}, SHA-256 \texttt{c881e52c...afc58}) fixa 94 ações (os 16 originais mais ações grandes dos EUA), 104 decisões semanais (18/12/2026 a 08/12/2028), o prompt, os braços e as regras de análise.
